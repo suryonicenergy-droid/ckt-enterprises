@@ -73,8 +73,7 @@ footer{background:#08251f}
 :root{--navy:#123b66;--navy2:#1b5687;--orange:#ee9b2e;--ink:#172f49;--muted:#66778a;--line:#e3eaf1;--paper:#f5f8fb;--white:#fff;--shadow:0 22px 65px rgba(18,59,102,.12)}
 body{background:#fbfcfe;color:#172f49}
 .top{background:#102b49;color:#edf4fb}.top a{color:#ffc36b}
-.brand{color:#123b66}.mark{width:54px;height:54px;border-radius:13px;background:#fff;box-shadow:0 5px 18px #123b6618;border:1px solid #e7edf3;padding:4px}.mark svg{width:100%;height:100%}
-.brand small{color:#e38b21;letter-spacing:1.3px}
+.brand{color:#123b66;display:flex;align-items:center}.brand-svg{display:block;width:252px;height:auto;max-width:100%}
 .btn{background:linear-gradient(135deg,#f6b34f,#e58a20);color:#102f50;box-shadow:0 8px 22px #e58a2026}
 .btn.dark{background:#123b66;color:#fff}
 .hero{padding:82px 0 78px;background:linear-gradient(115deg,#f6f9fc 0%,#eef4f9 55%,#e7f0f7 100%);isolation:isolate}
@@ -115,14 +114,14 @@ h1 span{color:#e58b20;text-shadow:none}
 .contact-form{border-color:#e3eaf1;box-shadow:0 12px 35px #123b660b}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:#e9a13b;box-shadow:0 0 0 3px #e9a13b1b}
 footer{background:#0b2440}
-@media(max-width:650px){.hero{padding:58px 0 48px}.visual.photo-visual{min-height:330px;border-radius:22px}.photo-caption{left:20px;bottom:86px}.photo-chip{left:15px;bottom:15px}.mark{width:48px;height:48px}}
+@media(max-width:650px){.hero{padding:58px 0 48px}.visual.photo-visual{min-height:330px;border-radius:22px}.photo-caption{left:20px;bottom:86px}.photo-chip{left:15px;bottom:15px}.brand-svg{width:218px}}
 
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>SBPDCL Authorized Solar Vendor</span><span>Serving customers across Bihar &nbsp;·&nbsp; <a href="tel:+919555866196">+91 95558 66196</a></span></div></div>
 <header class="wrap nav">
-<a class="brand" href="#home" aria-label="CKT Enterprises home"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 31 30 13l22 18" stroke="#123b66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 30v19h28V30" stroke="#123b66" stroke-width="4" stroke-linejoin="round"/><path d="M24 35h14v14H24z" fill="#e9a13b"/><path d="M34 12a11 11 0 0 1 18 8" stroke="#f29b27" stroke-width="4" stroke-linecap="round"/><path d="M50 8v-5M58 15l4-2M42 5l-2-4" stroke="#f29b27" stroke-width="3" stroke-linecap="round"/><path d="M7 54c12 7 29 7 47-1" stroke="#3a9b65" stroke-width="3" stroke-linecap="round"/><path d="M48 50c3-6 8-8 12-7-1 6-5 10-12 10" fill="#3a9b65"/></svg></span><span>CKT ENTERPRISES<small>POWERING A BRIGHTER TOMORROW</small></span></a>
+<a class="brand" href="#home" aria-label="CKT Enterprises home"><svg class="brand-svg" viewBox="0 0 330 86" role="img" aria-label="CKT Enterprises — Powering a Brighter Tomorrow"><g transform="translate(4 5)"><path d="M8 34 48 5l39 29" stroke="#123b66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M19 32v35h58V32" stroke="#123b66" stroke-width="5" fill="none"/><path d="M29 38h39v25H29z" fill="#174f80"/><path d="M29 50h39M42 38v25M55 38v25" stroke="#9dc4df" stroke-width="2"/><path d="M61 10a16 16 0 0 1 25 14" stroke="#f29b27" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M74 1v-4M91 10l4-3M61 0l-2-4" stroke="#f29b27" stroke-width="3" stroke-linecap="round"/><path d="M5 73c23 9 56 8 83-5" stroke="#3a9b65" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M73 65c6-9 14-11 20-9-2 8-8 14-20 14" fill="#3a9b65"/></g><text x="108" y="48" fill="#123b66" font-size="47" font-family="Arial,sans-serif" font-weight="900" letter-spacing="-2">CKT</text><text x="111" y="68" fill="#3a9b65" font-size="15" font-family="Arial,sans-serif" font-weight="800" letter-spacing="3.4">ENTERPRISES</text><text x="111" y="82" fill="#68778a" font-size="7.4" font-family="Arial,sans-serif" letter-spacing="1.2">HARNESS THE SUN, POWER YOUR LIFE</text></svg></a>
 <nav class="links" id="navLinks"><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why CKT</a><a href="#subsidy">Subsidy</a><a href="#contact">Contact</a><a class="btn" href="#contact">Get a Free Quote ↗</a></nav>
 <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </header>
