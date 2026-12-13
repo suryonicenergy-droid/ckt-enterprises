@@ -68,18 +68,67 @@ footer{background:#08251f}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr 1fr}.visual{min-height:350px}}
 @media(max-width:650px){.hero{padding:62px 0 48px}.hero-grid{grid-template-columns:1fr}.visual{min-height:300px;border-radius:24px}.hero h1{font-size:44px}.sun{right:35px;top:22px;width:78px;height:78px}.fc1{left:10px;bottom:18px}.fc2{right:10px;bottom:75px}.links{background:#fffdf8}.top{font-size:11px}}
 
+
+/* CKT premium photo-led brand refinement */
+:root{--navy:#123b66;--navy2:#1b5687;--orange:#ee9b2e;--ink:#172f49;--muted:#66778a;--line:#e3eaf1;--paper:#f5f8fb;--white:#fff;--shadow:0 22px 65px rgba(18,59,102,.12)}
+body{background:#fbfcfe;color:#172f49}
+.top{background:#102b49;color:#edf4fb}.top a{color:#ffc36b}
+.brand{color:#123b66}.mark{width:54px;height:54px;border-radius:13px;background:#fff;box-shadow:0 5px 18px #123b6618;border:1px solid #e7edf3;padding:4px}.mark svg{width:100%;height:100%}
+.brand small{color:#e38b21;letter-spacing:1.3px}
+.btn{background:linear-gradient(135deg,#f6b34f,#e58a20);color:#102f50;box-shadow:0 8px 22px #e58a2026}
+.btn.dark{background:#123b66;color:#fff}
+.hero{padding:82px 0 78px;background:linear-gradient(115deg,#f6f9fc 0%,#eef4f9 55%,#e7f0f7 100%);isolation:isolate}
+.hero:before{width:640px;height:640px;right:-200px;top:-340px;border-color:#123b660d;box-shadow:0 0 0 65px #123b6606,0 0 0 130px #123b6604}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:radial-gradient(#8da6bd 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000)}
+.eyebrow{border-color:#e5a14366;background:#fff;color:#a86413;letter-spacing:1.4px}
+.dot{background:#ee9b2e;box-shadow:0 0 12px #ee9b2e}
+h1{color:#123b66;font-size:clamp(43px,5.2vw,68px);line-height:1.04;letter-spacing:-2.8px}
+h1 span{color:#e58b20;text-shadow:none}
+.hero p{color:#536a80;font-size:16px;line-height:1.9}
+.hero-note{color:#50677e}.hero-note b{color:#123b66}
+.visual.photo-visual{position:relative;min-height:440px;border:1px solid #fff;border-radius:28px;overflow:hidden;background:#193d5b;box-shadow:0 28px 70px #163b5c30;backdrop-filter:none}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0a27410a 20%,#071f3bbd 100%),linear-gradient(90deg,#0a274133,transparent 70%)}
+.photo-caption{position:absolute;left:28px;right:24px;bottom:84px;color:#fff;display:flex;flex-direction:column;gap:9px}
+.photo-caption small{font-size:10px;font-weight:800;letter-spacing:2px;color:#ffd18b}
+.photo-caption strong{font-size:clamp(27px,3vw,39px);line-height:1.08;letter-spacing:-1px}
+.photo-caption span{font-size:12px;color:#e4edf5;line-height:1.6;max-width:300px}
+.photo-chip{position:absolute;left:22px;bottom:18px;display:flex;align-items:center;gap:11px;padding:12px 16px;background:#fff;border:1px solid #ffffff80;border-radius:14px;box-shadow:0 12px 30px #061d3340}
+.photo-chip>b{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#fff2dc;color:#e58b20;font-size:20px}
+.photo-chip strong{display:block;color:#123b66;font-size:12px}.photo-chip small{display:block;color:#718195;font-size:10px;margin-top:3px}
+.trust{border-bottom:1px solid #e3eaf1;background:#fff}
+.trust-icon,.service-icon{background:#edf3f8;color:#d88720}
+.kicker{color:#d88720}
+.section-head h2,.about-copy h2,.why-grid h2{color:#123b66}
+.about-panel{background:linear-gradient(145deg,#edf4f9,#fff8ec);border:1px solid #e2eaf1}
+.about-panel .big{color:#123b66}
+.services,.contact{background:#f3f7fa}
+.service{border-color:#e5ebf1;box-shadow:0 4px 18px #173d3010}
+.service:hover{border-color:#efbd76;box-shadow:0 20px 45px #123b6618}
+.why-visual{background:radial-gradient(circle at 85% 15%,#f2ad4c40,transparent 30%),linear-gradient(145deg,#102e4c,#174e78)}
+.why-visual:after{color:#fff1}
+.coverage strong{color:#ffd18b}
+.subsidy{background:#fff6e9}
+.subsidy-box{background:radial-gradient(circle at 90% 10%,#f2ad4c30,transparent 30%),linear-gradient(120deg,#102e4c,#174e78);border:1px solid #f2ad4c30;box-shadow:0 22px 55px #123b321c}
+.subsidy-box .kicker{color:#ffd18b}
+.contact-info{background:linear-gradient(145deg,#102e4c,#174e78)}
+.contact-form{border-color:#e3eaf1;box-shadow:0 12px 35px #123b660b}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#e9a13b;box-shadow:0 0 0 3px #e9a13b1b}
+footer{background:#0b2440}
+@media(max-width:650px){.hero{padding:58px 0 48px}.visual.photo-visual{min-height:330px;border-radius:22px}.photo-caption{left:20px;bottom:86px}.photo-chip{left:15px;bottom:15px}.mark{width:48px;height:48px}}
+
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>SBPDCL Authorized Solar Vendor</span><span>Serving customers across Bihar &nbsp;·&nbsp; <a href="tel:+919555866196">+91 95558 66196</a></span></div></div>
 <header class="wrap nav">
-<a class="brand" href="#home" aria-label="CKT Enterprises home"><span class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 43 15v18L24 44 5 33V15L24 4Z" stroke="#E6C783" stroke-width="1.8"/><path d="M13 30V18l11 12 11-12v12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 7v5M39 16l-4 2M9 16l4 2" stroke="#E6C783" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="14" r="3" fill="#E6C783"/></svg></span><span>CKT ENTERPRISES<small>SOLAR ENERGY SOLUTIONS</small></span></a>
+<a class="brand" href="#home" aria-label="CKT Enterprises home"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 31 30 13l22 18" stroke="#123b66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 30v19h28V30" stroke="#123b66" stroke-width="4" stroke-linejoin="round"/><path d="M24 35h14v14H24z" fill="#e9a13b"/><path d="M34 12a11 11 0 0 1 18 8" stroke="#f29b27" stroke-width="4" stroke-linecap="round"/><path d="M50 8v-5M58 15l4-2M42 5l-2-4" stroke="#f29b27" stroke-width="3" stroke-linecap="round"/><path d="M7 54c12 7 29 7 47-1" stroke="#3a9b65" stroke-width="3" stroke-linecap="round"/><path d="M48 50c3-6 8-8 12-7-1 6-5 10-12 10" fill="#3a9b65"/></svg></span><span>CKT ENTERPRISES<small>POWERING A BRIGHTER TOMORROW</small></span></a>
 <nav class="links" id="navLinks"><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why CKT</a><a href="#subsidy">Subsidy</a><a href="#contact">Contact</a><a class="btn" href="#contact">Get a Free Quote ↗</a></nav>
 <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><span class="eyebrow"><i class="dot"></i> ENGINEERED FOR A CLEANER TOMORROW</span><h1>Power your future with <span>intelligent solar</span> energy.</h1><p>Thoughtfully designed solar solutions for homes and businesses. From the first conversation to system planning, CKT Enterprises brings dependable solar expertise to customers across Bihar.</p><div class="hero-actions"><a class="btn" href="#contact">Plan Your Solar Project ↗</a><a class="btn outline" href="#services">Discover Our Solutions</a></div><div class="hero-note"><span>✓ <b>2 Years</b> Industry Experience</span><span>✓ <b>Entire Bihar</b> Service Coverage</span></div></div>
-<div class="visual"><div class="sun"></div><div class="house"><svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg"><path d="M65 178 260 43l195 135v159H65z" fill="#f5f7fa"/><path d="M43 183 260 28l217 155-18 25L260 64 61 208z" fill="#e9a044"/><path d="M104 192h312v145H104z" fill="#dfe7ef"/><path d="M137 209h246v87H137z" fill="#153b60"/><g stroke="#83b7d6" stroke-width="3"><path d="M137 238h246M137 267h246M198 209v87M260 209v87M322 209v87"/></g><path d="M221 266h78v71h-78z" fill="#a8bacb"/><path d="M235 279h50v58h-50z" fill="#153b60"/><path d="M89 337h342" stroke="#91a9bf" stroke-width="7" stroke-linecap="round"/><path d="M161 184 260 116l99 68" stroke="#f59a23" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(177 112) skewY(-27)"><rect width="165" height="54" rx="5" fill="#102f52" stroke="#6da3c8" stroke-width="3"/><path d="M0 27h165M55 0v54M110 0v54" stroke="#6da3c8" stroke-width="2"/></g><path d="M45 337h430" stroke="#f59a23" stroke-width="5" stroke-linecap="round"/></svg></div><div class="float-card fc1"><strong>2 Years</strong><span>Solar industry experience</span></div><div class="float-card fc2"><strong>Across Bihar</strong><span>Service coverage</span></div></div></div></section>
+<div class="visual photo-visual"><img class="hero-photo" src="https://4msolarsolutions.com/images/Rooftop-Solar-Inner-Image-1.webp" alt="Residential rooftop solar panels on a modern home"><div class="photo-shade"></div><div class="photo-caption"><small>SMART ROOFTOP SOLAR</small><strong>Clean energy.<br>Confident living.</strong><span>Thoughtful solar solutions for homes and businesses.</span></div><div class="photo-chip"><b>☀</b><span><strong>Power from the sun</strong><small>Designed around your needs</small></span></div></div></div></section>
 <div class="trust"><div class="wrap trust-grid"><div class="trust-item"><span class="trust-icon">☀</span><span><strong>Solar-focused expertise</strong><small>Solutions for every property</small></span></div><div class="trust-item"><span class="trust-icon">⌂</span><span><strong>Residential & Commercial</strong><small>Designed around your needs</small></span></div><div class="trust-item"><span class="trust-icon">✓</span><span><strong>SBPDCL Authorized Vendor</strong><small>Vendor status as represented by CKT</small></span></div></div></div>
 <section id="about"><div class="wrap about-grid"><div class="about-panel"><span class="kicker">OUR EXPERIENCE</span><div class="big">02<span style="color:#f59a23">+</span></div><h3 style="font-size:20px;color:#102d50;margin:0">Years in Solar Energy</h3><p>Focused on practical solar solutions that help customers move towards dependable, cleaner energy.</p></div><div class="about-copy"><span class="kicker">ABOUT CKT ENTERPRISES</span><h2>Energy solutions built around your needs.</h2><p>CKT Enterprises is a solar solutions provider based near Yadav College, Sahpur Road, Aurangabad, Bihar. With two years of industry experience, we work with residential and commercial customers across the state.</p><p>From on-grid and off-grid systems to hybrid and solar VFD solutions, our focus is on helping you understand the right system for your requirements.</p><div class="checks"><span class="check"><i>✓</i> Customer-focused guidance</span><span class="check"><i>✓</i> Bihar-wide service</span><span class="check"><i>✓</i> Multiple solar solutions</span><span class="check"><i>✓</i> Clear communication</span></div><a class="btn dark" href="#contact">Talk to Our Team ↗</a></div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-head"><span class="kicker">WHAT WE DO</span><h2>Solar solutions for every need.</h2><p>Explore our range of solar installation services for homes, businesses and other power requirements.</p></div><div class="cards">
