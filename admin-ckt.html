@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#09243e">
+<title>CKT Enterprises | Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--admin-navy:#09243e;--admin-green:#126b48;--admin-line:#dce7e2}
+body{background:#f3f7f5;color:#172b3a}.admin-wrap{max-width:1180px;margin:40px auto;padding:0 18px}.admin-card{background:#fff;border:1px solid var(--admin-line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #09243e12;margin-bottom:18px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-head h1,.admin-head h2{margin:0;color:var(--admin-navy)}.admin-muted{color:#647582}.admin-field{display:block;width:100%;max-width:460px;padding:13px;border:1px solid #cbd8d2;border-radius:9px;margin:7px 0 15px;font:inherit}.admin-btn{border:0;border-radius:9px;padding:11px 16px;background:var(--admin-green);color:white;font-weight:700;cursor:pointer}.admin-btn.secondary{background:#eaf2ee;color:#174d38}.admin-btn.danger{background:#a83232}.admin-status{min-height:24px;font-size:14px}.admin-error{color:#a22}.admin-ok{color:#167344}.admin-hidden{display:none!important}.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.admin-stat{background:#f0f6f3;border-radius:12px;padding:16px}.admin-stat strong{display:block;font-size:27px;color:var(--admin-navy)}.admin-table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--admin-line);vertical-align:top}th{background:#f0f6f3;color:#174d38}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf4ef;font-size:12px;font-weight:700}.admin-top{background:var(--admin-navy);color:#fff;padding:18px}.admin-top a{color:#fff;text-decoration:none;font-weight:800}.admin-login{max-width:500px;margin:65px auto}.admin-note{font-size:13px;color:#61717c}@media(max-width:600px){.admin-card{padding:16px}.admin-wrap{margin:20px auto}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script defer src="admin-ckt.js"></script>
+</head>
+<body>
+<header class="admin-top"><div class="container"><a href="index.html">CKT ENTERPRISES</a> <span style="float:right">PRIVATE ADMIN</span></div></header>
+<main class="admin-wrap">
+<section id="loginPanel" class="admin-card admin-login">
+<h1>CKT Admin Login</h1>
+<p class="admin-muted">Sign in with your authorized CKT Enterprises account.</p>
+<form id="loginForm">
+<label for="email">Email address</label><input class="admin-field" id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input class="admin-field" id="password" type="password" autocomplete="current-password" required>
+<button class="admin-btn" id="loginButton" type="submit">Sign In</button>
+</form>
+<p id="loginStatus" class="admin-status" role="status" aria-live="polite"></p>
+<p class="admin-note">This dashboard is restricted to CKT-authorized admins. Suryonic Energy records are not shown here.</p>
+</section>
+<section id="dashboard" class="admin-hidden">
+<div class="admin-card">
+<div class="admin-head"><div><h1>CKT Enterprises Dashboard</h1><p id="welcome" class="admin-muted"></p></div><div class="admin-actions"><button class="admin-btn secondary" id="refreshBtn">Refresh</button><button class="admin-btn" id="logoutBtn">Sign Out</button></div></div>
+<div class="admin-stats"><div class="admin-stat"><strong id="enquiryCount">0</strong>Enquiries</div><div class="admin-stat"><strong id="pendingCount">0</strong>Pending Reviews</div><div class="admin-stat"><strong id="approvedCount">0</strong>Approved Reviews</div></div>
+<p id="dashboardStatus" class="admin-status"></p>
+</div>
+<div class="admin-card"><div class="admin-head"><h2>Customer Enquiries</h2><span class="admin-pill">CKT ONLY</span></div><div class="admin-table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Contact</th><th>Requirement</th><th>Status</th></tr></thead><tbody id="enquiryRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div>
+<div class="admin-card"><div class="admin-head"><h2>Customer Reviews</h2><span class="admin-pill">Approval required</span></div><div class="admin-table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Rating</th><th>Feedback</th><th>Status / Action</th></tr></thead><tbody id="reviewRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div>
+</section>
+</main>
+</body>
+</html>
