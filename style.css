@@ -579,3 +579,20 @@ body{background:transparent}
 .ckt-reviews-note{max-width:900px;margin:16px auto 0;color:#7a8993;font-size:11px;line-height:1.6;text-align:center}
 @media(max-width:650px){.ckt-review-grid{grid-template-columns:1fr}.ckt-google-summary{gap:12px;padding:15px}.ckt-google-link{width:100%;text-align:center}.ckt-review-card{padding:20px}.ckt-review-card blockquote{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.ckt-review-card{transition:none}.ckt-review-card:hover{transform:none}}
+
+
+/* Customer feedback submission form */
+.ckt-review-submit-panel{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;max-width:1000px;margin:38px auto 0;padding:clamp(22px,4vw,36px);border:1px solid #dce7ec;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f3f9fc 58%,#fff8ec 100%);box-shadow:0 16px 42px #173e5810}
+.ckt-review-submit-copy h3{margin:12px 0;color:#153a54;font-family:Manrope,sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.ckt-review-submit-copy p{color:#667b89;line-height:1.7;font-size:14px}
+.ckt-review-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.ckt-review-form>label{display:flex;flex-direction:column;gap:6px;color:#28495e;font-size:12px;font-weight:800}
+.ckt-review-form input:not([type=checkbox]),.ckt-review-form select,.ckt-review-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #d5e1e8;border-radius:9px;background:#fff;color:#183b55;font:500 14px inherit;outline:none}
+.ckt-review-form input:focus,.ckt-review-form select:focus,.ckt-review-form textarea:focus{border-color:#65a9bf;box-shadow:0 0 0 3px #65a9bf22}
+.ckt-review-form .ckt-review-message{grid-column:1/-1}
+.ckt-review-form textarea{resize:vertical;min-height:100px}
+.ckt-review-form .ckt-review-consent{grid-column:1/-1;display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-weight:600;line-height:1.5}
+.ckt-review-consent input{margin-top:3px;accent-color:#155575}
+.ckt-review-form button{grid-column:1/-1;justify-self:start}
+.ckt-review-form-status{grid-column:1/-1;margin:0;color:#758691;font-size:11px;line-height:1.5}
+@media(max-width:700px){.ckt-review-submit-panel{grid-template-columns:1fr;gap:14px}.ckt-review-form{grid-template-columns:1fr}.ckt-review-form .ckt-review-message,.ckt-review-form .ckt-review-consent,.ckt-review-form button,.ckt-review-form-status{grid-column:1}}
