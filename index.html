@@ -168,7 +168,7 @@
           <div class="ckt-review-submit-copy">
             <span class="eyebrow eyebrow-dark">YOUR EXPERIENCE MATTERS</span>
             <h3>Had a solar experience with us?</h3>
-            <p>Share your honest feedback. We’ll receive it on WhatsApp, review it, and—with your permission—may feature it on this website.</p>
+            <p>Share your honest feedback. Your review will be saved for admin approval and may be featured on this website with your permission.</p>
           </div>
           <form id="cktReviewForm" class="ckt-review-form">
             <label>Your name <input name="reviewerName" type="text" maxlength="70" placeholder="Enter your name" required></label>
@@ -176,8 +176,8 @@
             <label>Your rating <select name="reviewRating" required><option value="">Select rating</option><option value="5">★★★★★ — Excellent (5)</option><option value="4">★★★★ — Very good (4)</option><option value="3">★★★ — Good (3)</option><option value="2">★★ — Fair (2)</option><option value="1">★ — Needs improvement (1)</option></select></label>
             <label class="ckt-review-message">Your feedback <textarea name="reviewText" rows="4" maxlength="700" placeholder="Tell us about your experience with CKT Enterprises..." required></textarea></label>
             <label class="ckt-review-consent"><input type="checkbox" name="reviewConsent" required><span>I give CKT Enterprises permission to consider publishing this feedback on its website with my name and city.</span></label>
-            <button class="button button-gold" type="submit">Submit feedback on WhatsApp ↗</button>
-            <p class="ckt-review-form-status" id="cktReviewStatus" role="status" aria-live="polite">Your feedback is sent only after you press Send in WhatsApp. It will not appear publicly until reviewed.</p>
+            <button class="button button-gold" type="submit">Submit feedback</button>
+            <p class="ckt-review-form-status" id="cktReviewStatus" role="status" aria-live="polite">Your feedback is saved privately and will not appear publicly until approved.</p>
           </form>
         </div>
       </div>
@@ -275,8 +275,8 @@
             <label class="field-wide">Interested in<select id="service" name="service"><option>Residential Solar Installation</option><option>Commercial Solar Installation</option><option>On-Grid Solar System</option><option>Off-Grid Solar System</option><option>Hybrid Solar System</option><option>Solar VFD System</option><option>PM Surya Ghar Scheme Guidance</option><option>Not sure — need guidance</option></select></label>
             <label class="field-wide">Your requirement (optional)<textarea id="message" name="message" rows="3" placeholder="Example: 3 kW rooftop solar for my home"></textarea></label>
           </div>
-          <button class="button button-submit" type="submit">Continue to WhatsApp <span>↗</span></button>
-          <p class="form-note">Your enquiry is securely saved for the CKT team. Our team may contact you on the mobile number provided.</p>
+          <button class="button button-submit" type="submit">Submit enquiry <span>↗</span></button>
+          <p class="form-note">Your enquiry will be securely saved for the CKT team. Our team may contact you on the mobile number provided.</p>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -298,6 +298,6 @@
   <a class="whatsapp-float" href="https://api.whatsapp.com/send?phone=919555866196" target="_blank" rel="noopener noreferrer" aria-label="Chat with CKT Enterprises on WhatsApp"><span>◉</span><b>WhatsApp</b></a>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261214-2" defer></script>
 </body>
 </html>
