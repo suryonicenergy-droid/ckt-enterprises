@@ -97,8 +97,9 @@
       const {data,error}=await cktDb.from('ckt_solar_prices').select('category,capacity_kw,solar_price,subsidy_amount').eq('active',true);
       if (!error) catalogue=data||[];
     };
-    loadEnquiryPrices();
-    const buildEnquiryPdf = () => {
+    const priceLoad = loadEnquiryPrices();
+    const buildEnquiryPdf = async () => {
+      await priceLoad;
       if (!form.reportValidity()) return false;
       const Pdf=window.jspdf&&window.jspdf.jsPDF;
       if(!Pdf){if(status)status.textContent='PDF tool is loading. Please try again in a moment.';return false;}
@@ -127,7 +128,7 @@
       doc.save(ref+'.pdf');return true;
     };
     const pdfButton=document.getElementById('downloadEnquiryPdf');
-    if(pdfButton)pdfButton.addEventListener('click',()=>{if(buildEnquiryPdf()&&status)status.textContent='Your preliminary quotation PDF has been downloaded.';});
+    if(pdfButton)pdfButton.addEventListener('click',async()=>{if(await buildEnquiryPdf()&&status)status.textContent='Your preliminary quotation PDF has been downloaded.';});
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
@@ -138,16 +139,19 @@
         return;
       }
       if (status) status.textContent = 'Saving your enquiry…';
+      const capacityText=clean('capacity')||'Not specified';
+      const systemText=categoryNames[clean('system')]||'Not specified';
+      const enquiryMessage=[clean('message'), 'Solar capacity: '+capacityText, 'System category: '+systemText].filter(Boolean).join(' | ');
       const { error } = await cktDb.from('ckt_enquiries').insert({
         name: clean('name'), mobile: clean('phone'), city: clean('city'),
         property_type: clean('property'), service: clean('service'),
-        message: clean('message'), status: 'new'
+        message: enquiryMessage, status: 'new'
       });
       if (error) {
         if (status) status.textContent = 'Could not save your enquiry. Please try again or contact us directly.';
         return;
       }
-      buildEnquiryPdf();
+      await buildEnquiryPdf();
       if (status) status.textContent = 'Enquiry saved successfully. Your preliminary quotation PDF has been downloaded. Our team will contact you soon.';
       form.reset();
     });
