@@ -596,3 +596,9 @@ body{background:transparent}
 .ckt-review-form button{grid-column:1/-1;justify-self:start}
 .ckt-review-form-status{grid-column:1/-1;margin:0;color:#758691;font-size:11px;line-height:1.5}
 @media(max-width:700px){.ckt-review-submit-panel{grid-template-columns:1fr;gap:14px}.ckt-review-form{grid-template-columns:1fr}.ckt-review-form .ckt-review-message,.ckt-review-form .ckt-review-consent,.ckt-review-form button,.ckt-review-form-status{grid-column:1}}
+
+
+/* Gentle solar atmosphere shared by all site pages — intentionally low opacity. */
+.ckt-particles{z-index:40;opacity:.17!important;mix-blend-mode:normal!important}
+@media(max-width:760px){.ckt-particles{opacity:.13!important}}
+@media(prefers-reduced-motion:reduce){.ckt-particles{display:none!important}}
