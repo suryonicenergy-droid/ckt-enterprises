@@ -373,3 +373,8 @@
 @media(max-width:390px){
   .site-header .brand-logo{height:40px;max-width:155px}
 }
+
+/* PM Surya Ghar poster inside subsidy page hero only */
+.subsidy-hero-poster{max-width:1040px;margin:clamp(22px,3vw,38px) auto 0;padding:10px;border:1px solid #ffd07870;border-radius:20px;background:linear-gradient(135deg,#ffffff18,#ffffff08);box-shadow:0 18px 50px #020d1d55;}
+.subsidy-hero-poster img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;object-position:center;border-radius:12px;}
+@media(max-width:600px){.subsidy-hero-poster{margin-top:18px;padding:5px;border-radius:13px}.subsidy-hero-poster img{border-radius:9px;max-height:none}}
