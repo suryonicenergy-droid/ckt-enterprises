@@ -89,6 +89,45 @@
   const form = document.getElementById('enquiryForm');
   const status = document.getElementById('formStatus');
   if (form) {
+    const money = value => value == null ? 'Price on request' : '₹' + Number(value).toLocaleString('en-IN');
+    const categoryNames = {ongrid_dcr:'On-grid DCR',ongrid_nondcr:'On-grid non-DCR',hybrid_dcr:'Off-grid / Hybrid DCR',hybrid_nondcr:'Off-grid / Hybrid non-DCR'};
+    let catalogue = [];
+    const loadEnquiryPrices = async () => {
+      if (!cktDb) return;
+      const {data,error}=await cktDb.from('ckt_solar_prices').select('category,capacity_kw,solar_price,subsidy_amount').eq('active',true);
+      if (!error) catalogue=data||[];
+    };
+    loadEnquiryPrices();
+    const buildEnquiryPdf = () => {
+      if (!form.reportValidity()) return false;
+      const Pdf=window.jspdf&&window.jspdf.jsPDF;
+      if(!Pdf){if(status)status.textContent='PDF tool is loading. Please try again in a moment.';return false;}
+      const value=id=>String(document.getElementById(id)?.value||'').trim();
+      const kw=parseInt(value('enquiryCapacity'),10),cat=value('enquirySystem');
+      const item=catalogue.find(p=>p.category===cat&&p.capacity_kw===kw);
+      const ref='CKT-ENQ-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
+      const doc=new Pdf({orientation:'portrait',unit:'mm',format:'a4'});
+      const navy=[13,42,67],gold=[211,160,72],ink=[37,55,70],muted=[102,119,132];
+      doc.setFillColor(...navy);doc.rect(0,0,210,43,'F');doc.setFillColor(...gold);doc.rect(0,42,210,1.5,'F');
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('CKT ENTERPRISES',17,18);
+      doc.setFontSize(9);doc.setFont('helvetica','normal');doc.text('SOLAR SOLUTIONS  |  AURANGABAD, BIHAR',17,27);
+      doc.setFontSize(15);doc.setFont('helvetica','bold');doc.text('PRELIMINARY QUOTATION',17,37);
+      doc.setTextColor(...ink);doc.setFontSize(9);doc.setFont('helvetica','normal');
+      doc.text('Reference: '+ref,17,55);doc.text('Date: '+new Date().toLocaleDateString('en-IN'),145,55);
+      let y=68;const section=(title)=>{doc.setFillColor(240,245,248);doc.roundedRect(16,y-5,178,9,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...navy);doc.text(title,20,y+1);y+=13;};
+      const row=(label,val)=>{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...muted);doc.text(label,20,y);doc.setFont('helvetica','bold');doc.setTextColor(...ink);const lines=doc.splitTextToSize(String(val||'—'),100);doc.text(lines,82,y);y+=Math.max(8,lines.length*5);};
+      section('CUSTOMER DETAILS');row('Customer name',value('name'));row('Mobile number',value('phone'));row('City / District',value('city'));row('Property type',value('property'));row('Service requested',value('service'));
+      y+=3;section('SOLAR REQUIREMENT');row('System capacity',value('enquiryCapacity')||'To be assessed');row('System category',categoryNames[cat]||'To be discussed');row('Indicative system price',item?money(item.solar_price):'Price on request / site assessment required');row('Subsidy reference',item?(item.subsidy_amount==null?'Not applicable / not listed':money(item.subsidy_amount)):'Eligibility and amount to be verified');row('Customer requirement',value('message')||'Not provided');
+      y+=5;doc.setFillColor(255,248,235);doc.roundedRect(16,y,178,39,3,3,'F');doc.setTextColor(128,91,35);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('IMPORTANT COMMERCIAL TERMS',21,y+8);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...ink);
+      const terms='This is a preliminary estimate/request summary, not a final binding quotation. Final price, equipment make/model, structure, wiring, taxes, installation scope, delivery and subsidy eligibility will be confirmed after technical discussion and site survey. Subsidy is subject to current government rules and approval. Payment schedule and advance amount will be stated in the final quotation.';
+      doc.text(doc.splitTextToSize(terms,166),21,y+15);
+      doc.setFillColor(...navy);doc.rect(0,270,210,27,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('CKT ENTERPRISES',17,280);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Near Yadav College, Sahpur Road, Aurangabad, Bihar',17,286);doc.text('Call / WhatsApp: +91 95558 66196  |  helpdesk@gmail.com',17,291);
+      doc.save(ref+'.pdf');return true;
+    };
+    const pdfButton=document.getElementById('downloadEnquiryPdf');
+    if(pdfButton)pdfButton.addEventListener('click',()=>{if(buildEnquiryPdf()&&status)status.textContent='Your preliminary quotation PDF has been downloaded.';});
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
@@ -100,19 +139,16 @@
       }
       if (status) status.textContent = 'Saving your enquiry…';
       const { error } = await cktDb.from('ckt_enquiries').insert({
-        name: clean('name'),
-        mobile: clean('phone'),
-        city: clean('city'),
-        property_type: clean('property'),
-        service: clean('service'),
-        message: clean('message'),
-        status: 'new'
+        name: clean('name'), mobile: clean('phone'), city: clean('city'),
+        property_type: clean('property'), service: clean('service'),
+        message: clean('message'), status: 'new'
       });
       if (error) {
         if (status) status.textContent = 'Could not save your enquiry. Please try again or contact us directly.';
         return;
       }
-      if (status) status.textContent = 'Your enquiry has been saved successfully. Our team will contact you soon.';
+      buildEnquiryPdf();
+      if (status) status.textContent = 'Enquiry saved successfully. Your preliminary quotation PDF has been downloaded. Our team will contact you soon.';
       form.reset();
     });
   }
