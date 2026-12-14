@@ -158,3 +158,44 @@
 .subsidy-source-list a{color:#176e9a;text-decoration:underline}
 .subsidy-page .site-header{position:sticky;top:0;z-index:50}
 @media(max-width:760px){.subsidy-hero{padding:54px 0 48px}.subsidy-hero h1{font-size:43px}.subsidy-content{padding:48px 0}.subsidy-two-col,.subsidy-steps{grid-template-columns:1fr}.subsidy-info-card{padding:20px}.subsidy-table th,.subsidy-table td{padding:13px 11px;font-size:10px}}
+
+
+/* Solar calculator — shared homepage and standalone page */
+.solar-calc-section{padding:82px 0;background:linear-gradient(135deg,#edf7ff 0%,#f6f2ff 52%,#fff6e8 100%);position:relative;overflow:hidden}
+.solar-calc-heading{max-width:760px;margin:0 auto 32px;text-align:center}
+.solar-calc-heading h2{font:800 clamp(30px,4.5vw,46px)/1.12 var(--display);color:#123b5a;letter-spacing:-1.5px;margin:12px 0}
+.solar-calc-heading h2 em{font-style:normal;color:#16806d}
+.solar-calc-heading p{color:#587083;font-size:14px;line-height:1.8}
+.solar-calc-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;max-width:1000px;margin:auto;align-items:stretch}
+.solar-calculator,.calc-results{padding:27px;border:1px solid #d7e5ee;border-radius:20px;background:#ffffffed;box-shadow:0 18px 50px #183d5b14}
+.solar-calculator{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc-field{display:flex;flex-direction:column;gap:8px}
+.calc-field label{font-size:11px;font-weight:800;color:#294d66}
+.calc-field input,.calc-field select{width:100%;min-height:48px;border:1px solid #d4e0e9;border-radius:10px;padding:0 13px;background:#f8fbfd;color:#183d55;font:600 14px 'DM Sans',sans-serif;outline:none}
+.calc-field input:focus,.calc-field select:focus{border-color:#299c85;box-shadow:0 0 0 3px #299c851c}
+.calc-submit{grid-column:1/-1;justify-content:center;border:0;cursor:pointer;width:100%;margin-top:4px}
+.calc-error{grid-column:1/-1;margin:0;color:#b33a36;font-size:11px;min-height:14px}
+.calc-results{background:linear-gradient(145deg,#092a49,#075a68 72%,#1b426c);color:#fff;display:flex;flex-direction:column}
+.calc-results-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #ffffff2c}
+.calc-results-top span{font-size:10px;letter-spacing:.13em;color:#b8d5df;font-weight:800}
+.calc-capacity{font:800 28px var(--display);color:#ffd27c}
+.calc-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.calc-result-grid>div{padding:16px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff0b;min-height:90px}
+.calc-result-grid small{display:block;color:#c1d8e2;font-size:10px;line-height:1.5;margin-bottom:9px}
+.calc-result-grid strong{font:800 20px var(--display);color:#fff}
+.calc-summary{font-size:11px;line-height:1.7;color:#c6dce5;margin:0 0 17px}
+.calc-whatsapp{margin-top:auto;display:inline-flex;align-self:flex-start;color:#ffda8b;font-size:12px;font-weight:800;text-decoration:none}
+.calc-disclaimer{max-width:1000px;margin:20px auto 0;color:#657b8d;font-size:10px;line-height:1.8}
+.calc-more-link{text-align:center;margin-top:22px}
+.calculator-page .solar-calc-section{padding:55px 0 70px}
+.calculator-page .solar-calc-heading{margin-bottom:26px}
+.calculator-page .solar-calc-layout{max-width:1050px}
+.calculator-page .solar-calculator{padding:32px}
+.calculator-page .calc-results{padding:32px}
+.calc-page-hero{padding:52px 0 40px;background:radial-gradient(circle at 85% 20%,#2b8290 0,transparent 32%),linear-gradient(115deg,#071b3b,#07546b 60%,#263b78);color:#fff}
+.calc-page-hero h1{font:800 clamp(38px,5vw,58px)/1.08 var(--display);letter-spacing:-1.5px;margin:14px 0}
+.calc-page-hero h1 em{font-style:normal;color:#ffd078}
+.calc-page-hero p{max-width:760px;color:#c8dce8;font-size:13px;line-height:1.85}
+.calc-page-hero .eyebrow{color:#f6d99e}
+@media(max-width:760px){.solar-calc-section{padding:55px 0}.solar-calc-layout{grid-template-columns:1fr}.solar-calculator{padding:20px;gap:13px}.calc-results{padding:21px}.calc-result-grid strong{font-size:18px}.calc-page-hero{padding:42px 0 32px}}
+@media(max-width:420px){.solar-calculator{grid-template-columns:1fr}.calc-result-grid{gap:9px}.calc-result-grid>div{padding:12px}.calc-results-top{align-items:flex-start;flex-direction:column}}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09243e">
+<meta name="description" content="Estimate rooftop solar capacity, monthly generation, electricity savings and eligible Bihar residential subsidy with the CKT Enterprises solar calculator.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://suryonicenergy-droid.github.io/ckt-enterprises/calculator.html">
+<title>Solar Calculator | Estimate Solar Savings & Bihar Subsidy | CKT Enterprises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body class="calculator-page">
+<div class="announcement"><div class="container announcement-inner"><span><i class="status-dot"></i> Solar solutions for homes & businesses across Bihar</span><a href="tel:+919555866196">Talk to our team <b>+91 95558 66196</b></a></div></div>
+<header class="site-header" id="top"><div class="container nav-wrap">
+<a class="brand" href="index.html" aria-label="CKT Enterprises home"><svg class="brand-logo" viewBox="0 0 330 86" role="img" aria-label="CKT Enterprises"><g transform="translate(4 5)"><path d="M8 34 48 5l39 29" stroke="#123b66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M19 32v35h58V32" stroke="#123b66" stroke-width="5" fill="none"/><path d="M29 38h39v25H29z" fill="#174f80"/><path d="M29 50h39M42 38v25M55 38v25" stroke="#9dc4df" stroke-width="2"/><path d="M61 10a16 16 0 0 1 25 14" stroke="#f29b27" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M5 73c23 9 56 8 83-5" stroke="#3a9b65" stroke-width="4" stroke-linecap="round" fill="none"/></g><text x="108" y="48" fill="#123b66" font-size="47" font-family="Arial,sans-serif" font-weight="900" letter-spacing="-2">CKT</text><text x="111" y="68" fill="#3a9b65" font-size="15" font-family="Arial,sans-serif" font-weight="800" letter-spacing="3.4">ENTERPRISES</text><text x="111" y="82" fill="#68778a" font-size="7.4" font-family="Arial,sans-serif" letter-spacing="1.2">HARNESS THE SUN, POWER YOUR LIFE</text></svg></a>
+<button class="menu-toggle" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+<nav class="main-nav" id="navLinks" aria-label="Main navigation"><a href="index.html#about">About</a><a href="index.html#solutions">Solutions</a><a href="calculator.html" aria-current="page">Solar Calculator</a><a href="subsidy.html">Solar Subsidy</a><a href="index.html#why-us">Why CKT</a><a href="index.html#contact" class="nav-cta">Get a Free Quote <span>↗</span></a></nav>
+</div></header>
+<main>
+<section class="calc-page-hero"><div class="container"><span class="eyebrow">CKT ENTERPRISES · SOLAR PLANNING TOOL</span><h1>Calculate your solar <em>savings.</em></h1><p>Use your monthly electricity bill and average unit rate to estimate a suitable rooftop solar capacity, monthly generation, potential bill savings and the maximum applicable Bihar residential subsidy.</p></div></section>
+
+<section class="solar-calc-section" id="advanced-solar-calculator">
+  <div class="container">
+    <div class="solar-calc-heading reveal">
+      <span class="eyebrow eyebrow-dark">PLAN YOUR SOLAR SAVINGS</span>
+      <h2>Advanced solar calculator: <em>plan with clarity.</em></h2>
+      <p>Enter your monthly electricity bill to estimate a suitable system size, possible generation, savings and applicable Bihar residential subsidy.</p>
+    </div>
+    <div class="solar-calc-layout">
+      <form class="solar-calculator" novalidate>
+        <div class="calc-field"><label>Monthly electricity bill (₹)</label><input name="bill" type="number" min="1" step="1" value="2000" required></div>
+        <div class="calc-field"><label>Average electricity rate (₹ / unit)</label><input name="rate" type="number" min="1" max="50" step=".5" value="7" required></div>
+        <div class="calc-field"><label>System capacity</label><select name="capacity"><option value="auto">Recommend for me</option><option value="1">1 kW</option><option value="2">2 kW</option><option value="3">3 kW</option><option value="4">4 kW</option><option value="5">5 kW</option><option value="6">6 kW</option><option value="7">7 kW</option><option value="8">8 kW</option><option value="9">9 kW</option><option value="10">10 kW</option></select></div>
+        <div class="calc-field"><label>Connection type</label><select name="customerType"><option value="residential">Residential</option><option value="commercial">Commercial / Business</option></select></div>
+        <button class="button button-gold calc-submit" type="submit">Calculate My Solar Estimate <span>↗</span></button>
+        <p class="calc-error" aria-live="polite"></p>
+      </form>
+      <div class="calc-results" aria-live="polite">
+        <div class="calc-results-top"><span>YOUR ESTIMATED SOLAR PLAN</span><b class="calc-capacity">—</b></div>
+        <div class="calc-result-grid">
+          <div><small>Estimated monthly generation</small><strong class="calc-generation">—</strong></div>
+          <div><small>Potential monthly bill savings</small><strong class="calc-savings">—</strong></div>
+          <div><small>Estimated subsidy</small><strong class="calc-subsidy">—</strong></div>
+          <div><small>Subsidy category</small><strong class="calc-category">—</strong></div>
+        </div>
+        <p class="calc-summary">Enter your details and calculate to view an indicative estimate.</p>
+        <a class="calc-whatsapp" href="https://wa.me/919555866196" target="_blank" rel="noopener noreferrer">Discuss this estimate on WhatsApp ↗</a>
+      </div>
+    </div>
+    <p class="calc-disclaimer">Estimates only. Generation is modelled at approximately 120 units per kW per month and actual results vary by location, roof orientation, shade, weather and system design. Subsidy shown is the maximum indicative Bihar residential assistance (₹40,000 for 1 kW, ₹80,000 for 2 kW, ₹98,000 for 3 kW or above), subject to current rules, eligibility, verification and fund availability. Commercial systems are not eligible for this residential subsidy.</p>
+    <div class="calc-more-link"><a class="text-cta" href="index.html#solar-calculator">Back to CKT Enterprises Home <span>↗</span></a></div>
+  </div>
+</section>
+<section class="subsidy-cta"><div class="container"><h2>Need help choosing the right system?</h2><p>Share your electricity bill and location with CKT Enterprises. Our team can help you understand the next steps. Final capacity, savings and subsidy are subject to site conditions and official approval.</p><a class="button button-gold" href="https://wa.me/919555866196?text=Hello%20CKT%20Enterprises%2C%20I%20need%20help%20with%20my%20solar%20calculator%20estimate." target="_blank" rel="noopener noreferrer">Talk to CKT on WhatsApp <span>↗</span></a></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="index.html" aria-label="CKT Enterprises home"><svg class="brand-logo" viewBox="0 0 330 86" role="img" aria-label="CKT Enterprises"><text x="8" y="48" fill="#fff" font-size="47" font-family="Arial,sans-serif" font-weight="900">CKT</text><text x="111" y="68" fill="#8dc6a1" font-size="15" font-family="Arial,sans-serif" font-weight="800" letter-spacing="3.4">ENTERPRISES</text></svg></a><p>Thoughtful solar solutions for homes and businesses in Aurangabad, Nabinagar and across Bihar.</p><a class="footer-call" href="tel:+919555866196">Call CKT Enterprises <b>+91 95558 66196</b></a></div><div class="container footer-bottom"><span>© <span id="year"></span> CKT Enterprises. All rights reserved.</span><div><a href="index.html">Home</a><a href="calculator.html">Solar Calculator</a><a href="subsidy.html">Subsidy Details</a><a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer">PM Surya Ghar Portal ↗</a></div></div><div class="container footer-disclaimer">Subsidy figures are indicative maximum assistance based on published government scheme structure and are subject to eligibility, verification, current rules and fund availability.</div></footer>
+<a class="whatsapp-float" href="https://wa.me/919555866196" target="_blank" rel="noopener noreferrer" aria-label="Chat with CKT Enterprises on WhatsApp"><span>◉</span><b>WhatsApp</b></a>
+<script src="script.js" defer></script>
+</body></html>

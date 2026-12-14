@@ -67,7 +67,7 @@
       </a>
       <button class="menu-toggle" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#solutions">Solutions</a><a href="subsidy.html">Solar Subsidy</a><a href="#why-us">Why CKT</a><a href="#process">Our Process</a><a href="#faq">FAQs</a>
+        <a href="#about">About</a><a href="#solutions">Solutions</a><a href="calculator.html">Solar Calculator</a><a href="subsidy.html">Solar Subsidy</a><a href="#why-us">Why CKT</a><a href="#process">Our Process</a><a href="#faq">FAQs</a>
         <a class="nav-cta" href="#contact">Get a Free Quote <span>↗</span></a>
       </nav>
     </div>
@@ -195,6 +195,39 @@
       </div>
     </section>
 
+
+<section class="solar-calc-section" id="solar-calculator">
+  <div class="container">
+    <div class="solar-calc-heading reveal">
+      <span class="eyebrow eyebrow-dark">PLAN YOUR SOLAR SAVINGS</span>
+      <h2>Solar calculator: <em>get your estimate.</em></h2>
+      <p>Enter your monthly electricity bill to estimate a suitable system size, possible generation, savings and applicable Bihar residential subsidy.</p>
+    </div>
+    <div class="solar-calc-layout">
+      <form class="solar-calculator" novalidate>
+        <div class="calc-field"><label>Monthly electricity bill (₹)</label><input name="bill" type="number" min="1" step="1" value="2000" required></div>
+        <div class="calc-field"><label>Average electricity rate (₹ / unit)</label><input name="rate" type="number" min="1" max="50" step=".5" value="7" required></div>
+        <div class="calc-field"><label>System capacity</label><select name="capacity"><option value="auto">Recommend for me</option><option value="1">1 kW</option><option value="2">2 kW</option><option value="3">3 kW</option><option value="4">4 kW</option><option value="5">5 kW</option><option value="6">6 kW</option><option value="7">7 kW</option><option value="8">8 kW</option><option value="9">9 kW</option><option value="10">10 kW</option></select></div>
+        <div class="calc-field"><label>Connection type</label><select name="customerType"><option value="residential">Residential</option><option value="commercial">Commercial / Business</option></select></div>
+        <button class="button button-gold calc-submit" type="submit">Calculate My Solar Estimate <span>↗</span></button>
+        <p class="calc-error" aria-live="polite"></p>
+      </form>
+      <div class="calc-results" aria-live="polite">
+        <div class="calc-results-top"><span>YOUR ESTIMATED SOLAR PLAN</span><b class="calc-capacity">—</b></div>
+        <div class="calc-result-grid">
+          <div><small>Estimated monthly generation</small><strong class="calc-generation">—</strong></div>
+          <div><small>Potential monthly bill savings</small><strong class="calc-savings">—</strong></div>
+          <div><small>Estimated subsidy</small><strong class="calc-subsidy">—</strong></div>
+          <div><small>Subsidy category</small><strong class="calc-category">—</strong></div>
+        </div>
+        <p class="calc-summary">Enter your details and calculate to view an indicative estimate.</p>
+        <a class="calc-whatsapp" href="https://wa.me/919555866196" target="_blank" rel="noopener noreferrer">Discuss this estimate on WhatsApp ↗</a>
+      </div>
+    </div>
+    <p class="calc-disclaimer">Estimates only. Generation is modelled at approximately 120 units per kW per month and actual results vary by location, roof orientation, shade, weather and system design. Subsidy shown is the maximum indicative Bihar residential assistance (₹40,000 for 1 kW, ₹80,000 for 2 kW, ₹98,000 for 3 kW or above), subject to current rules, eligibility, verification and fund availability. Commercial systems are not eligible for this residential subsidy.</p>
+    <div class="calc-more-link"><a class="text-cta" href="calculator.html">Open Advanced Solar Calculator <span>↗</span></a></div>
+  </div>
+</section>
     <section class="scheme-section home-subsidy-section" id="subsidy">
       <div class="container">
         <div class="home-subsidy-heading reveal"><span class="eyebrow eyebrow-light">BIHAR RESIDENTIAL ROOFTOP SOLAR SUPPORT</span><h2>Get up to <em>₹98,000 subsidy</em> in Bihar.</h2><p>Eligible residential households may receive Central Government assistance under PM Surya Ghar plus additional Bihar State assistance. The final amount depends on approved capacity, eligibility and available scheme funds.</p></div>
@@ -255,7 +288,7 @@
       <p>Thoughtful solar solutions for homes and businesses in Aurangabad, Nabinagar and across Bihar.</p>
       <a class="footer-call" href="tel:+919555866196">Call CKT Enterprises <b>+91 95558 66196</b></a>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> CKT Enterprises. All rights reserved.</span><div><a href="#home">Back to top ↑</a><a href="subsidy.html">Subsidy Details</a><a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer">PM Surya Ghar Portal ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> CKT Enterprises. All rights reserved.</span><div><a href="#home">Back to top ↑</a><a href="calculator.html">Solar Calculator</a><a href="subsidy.html">Subsidy Details</a><a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer">PM Surya Ghar Portal ↗</a></div></div>
     <div class="container footer-disclaimer">Scheme details, eligibility and subsidy approvals are governed by current official guidelines. Please verify information on the government portal.</div>
   </footer>
 
