@@ -116,7 +116,7 @@
   });
 
 
-  // Indicative solar-loan EMI calculator using flat interest and provisional rate slabs.
+  // Solar-loan EMI calculator: standard reducing-balance formula using the lender-quoted rate.
   document.querySelectorAll('.emi-calculator').forEach(form => {
     const panel=form.closest('.emi-panel');
     const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
@@ -125,23 +125,29 @@
       event.preventDefault();
       const amount=Number(form.elements.loanAmount.value);
       const months=Number(form.elements.loanTenure.value);
+      const annualRate=Number(form.elements.annualRate.value);
       const error=panel.querySelector('.emi-error');
-      if(!Number.isFinite(amount)||amount<1000||amount>10000000||!Number.isFinite(months)||months<1){
+      if(!Number.isFinite(amount)||amount<1000||amount>10000000){
         if(error)error.textContent='Please enter a loan amount between ₹1,000 and ₹1 crore.';
         return;
       }
+      if(!Number.isFinite(months)||months<1||!Number.isFinite(annualRate)||annualRate<0||annualRate>40){
+        if(error)error.textContent='Enter a valid tenure and the annual interest rate quoted by your lender (0% to 40%).';
+        return;
+      }
       if(error)error.textContent='';
-      const annualRate=amount<=200000?5.75:7.65;
-      const interest=amount*(annualRate/100)*(months/12);
-      const total=amount+interest;
-      const emi=total/months;
+      const monthlyRate=annualRate/1200;
+      const factor=Math.pow(1+monthlyRate,months);
+      const emi=monthlyRate===0?amount/months:amount*monthlyRate*factor/(factor-1);
+      const total=emi*months;
+      const interest=Math.max(0,total-amount);
       put('.emi-monthly',money(emi)+'/month');
-      put('.emi-rate-applied', 'Assumed interest rate: '+annualRate.toFixed(2)+'% p.a. · '+months+' months');
+      put('.emi-rate-applied', 'Entered bank rate: '+annualRate.toFixed(2)+'% p.a. · '+months+' months');
       put('.emi-interest',money(interest));
       put('.emi-total',money(total));
-      put('.emi-summary','Loan amount '+money(amount)+' over '+months+' months. EMI is calculated using flat interest on the original loan amount; actual bank charges may change the amount.');
+      put('.emi-summary','Estimated reducing-balance repayment for '+money(amount)+' over '+months+' months. Actual bank schedules may vary due to rounding, fees, insurance or rate changes.');
       const link=panel.querySelector('.emi-whatsapp');
-      if(link)link.href='https://api.whatsapp.com/send?phone=919555866196&text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Indicative assumed rate: '+annualRate.toFixed(2)+'% p.a. Estimated flat-rate EMI: '+money(emi)+'/month. Please confirm actual bank interest rate and eligibility.');
+      if(link)link.href='https://api.whatsapp.com/send?phone=919555866196&text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Bank-quoted annual interest: '+annualRate.toFixed(2)+'% p.a. Estimated reducing-balance EMI: '+money(emi)+'/month. Please confirm lender eligibility and final terms.');
     });
   });
 
