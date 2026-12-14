@@ -18,7 +18,8 @@
     .ckt-developer-footer .ckt-dev-inner{max-width:980px;margin:0 auto}
     .ckt-developer-footer .ckt-dev-kicker{display:inline-flex;align-items:center;gap:8px;color:#a9c1c9;font-size:10px;font-weight:750;letter-spacing:2.1px;text-transform:uppercase}
     .ckt-developer-footer .ckt-dev-kicker:before,.ckt-developer-footer .ckt-dev-kicker:after{content:"";width:19px;height:1px;background:rgba(85,214,194,.55)}
-    .ckt-developer-footer .ckt-dev-name{display:block;margin-top:10px;color:#f2f7f8;font-size:22px;line-height:1.25;letter-spacing:.25px;font-weight:760}
+    .ckt-developer-footer .ckt-dev-photo{display:block;width:88px;height:88px;margin:16px auto 0;border-radius:50%;object-fit:cover;object-position:center 34%;border:3px solid rgba(85,214,194,.85);padding:3px;background:rgba(255,255,255,.06);box-shadow:0 0 0 5px rgba(85,214,194,.10),0 10px 28px rgba(0,0,0,.28)}
+    .ckt-developer-footer .ckt-dev-name{display:block;margin-top:12px;color:#f2f7f8;font-size:22px;line-height:1.25;letter-spacing:.25px;font-weight:760}
     .ckt-developer-footer .ckt-dev-role{display:block;margin-top:7px;color:#b6c6ce;font-size:12px;letter-spacing:.25px}
     .ckt-developer-footer .ckt-dev-social{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:17px;padding:9px 17px;border:1px solid rgba(85,214,194,.48);border-radius:999px;background:rgba(85,214,194,.08);color:#8ce8d8;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.2px;transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
     .ckt-developer-footer .ckt-dev-social:hover{background:rgba(85,214,194,.16);border-color:var(--ckt-footer-accent);transform:translateY(-2px);box-shadow:0 7px 24px rgba(0,0,0,.2)}
@@ -36,6 +37,7 @@
   footer.innerHTML = `
     <div class="ckt-dev-inner">
       <span class="ckt-dev-kicker">Website designed &amp; developed by</span>
+      <img class="ckt-dev-photo" src="assets/pannu-rajput.jpg.jpg" alt="Pannu Rajput - Website Developer" loading="lazy" decoding="async">
       <strong class="ckt-dev-name">Pannu Rajput</strong>
       <span class="ckt-dev-role">Professional Web Developer <span aria-hidden="true">·</span> Website Design &amp; Development</span>
       <a class="ckt-dev-social" href="https://www.instagram.com/pannu___rajput?cnvx=OXM4bWx2bHh0OW9x" target="_blank" rel="noopener noreferrer" aria-label="Visit Pannu Rajput on Instagram">
