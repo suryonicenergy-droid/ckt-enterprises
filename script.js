@@ -73,7 +73,7 @@
         'Please contact me.'
       ].join('\n');
 
-      const whatsappUrl = 'https://wa.me/919555866196?text=' + encodeURIComponent(message);
+      const whatsappUrl = 'https://api.whatsapp.com/send?phone=919555866196?text=' + encodeURIComponent(message);
       if (status) status.textContent = 'Opening WhatsApp. Please review your details and press Send.';
       const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       if (!opened) window.location.href = whatsappUrl;
@@ -111,7 +111,7 @@
       const summary = results.querySelector('.calc-summary');
       if(summary) summary.textContent='Estimated usage: '+Math.round(monthlyUnits).toLocaleString('en-IN')+' units/month. Actual system sizing, generation, savings and subsidy depend on site survey, DISCOM rules and government approval.';
       const wa=results.querySelector('.calc-whatsapp');
-      if(wa) wa.href='https://wa.me/919555866196?text='+encodeURIComponent('Hello CKT Enterprises, please help me with this solar estimate. Monthly bill: '+money(bill)+'. Rate: '+rate+' per unit. Suggested capacity: '+capacity+' kW. Estimated generation: '+Math.round(generation)+' units/month. Estimated savings: '+money(savings)+'/month. Indicative subsidy: '+money(subsidy)+'. Please contact me.');
+      if(wa) wa.href='https://api.whatsapp.com/send?phone=919555866196?text='+encodeURIComponent('Hello CKT Enterprises, please help me with this solar estimate. Monthly bill: '+money(bill)+'. Rate: '+rate+' per unit. Suggested capacity: '+capacity+' kW. Estimated generation: '+Math.round(generation)+' units/month. Estimated savings: '+money(savings)+'/month. Indicative subsidy: '+money(subsidy)+'. Please contact me.');
     });
   });
 
@@ -141,7 +141,7 @@
       put('.emi-total',money(total));
       put('.emi-summary','Loan amount '+money(amount)+' over '+months+' months. EMI is calculated using flat interest on the original loan amount; actual bank charges may change the amount.');
       const link=panel.querySelector('.emi-whatsapp');
-      if(link)link.href='https://wa.me/919555866196?text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Indicative assumed rate: '+annualRate.toFixed(2)+'% p.a. Estimated flat-rate EMI: '+money(emi)+'/month. Please confirm actual bank interest rate and eligibility.');
+      if(link)link.href='https://api.whatsapp.com/send?phone=919555866196?text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Indicative assumed rate: '+annualRate.toFixed(2)+'% p.a. Estimated flat-rate EMI: '+money(emi)+'/month. Please confirm actual bank interest rate and eligibility.');
     });
   });
 
