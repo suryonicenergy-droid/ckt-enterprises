@@ -603,9 +603,9 @@ body{background:transparent}
 canvas.ckt-particles,.ckt-particles{
   position:fixed!important;inset:0!important;display:block!important;
   width:100vw!important;height:100vh!important;
-  z-index:0!important;pointer-events:none!important;
-  opacity:.34!important;mix-blend-mode:normal!important;
+  z-index:40!important;pointer-events:none!important;
+  opacity:.19!important;mix-blend-mode:normal!important;
 }
 body{position:relative}
-@media(max-width:760px){.ckt-particles{opacity:.27!important}}
+@media(max-width:760px){.ckt-particles{opacity:.15!important}}
 @media(prefers-reduced-motion:reduce){.ckt-particles{opacity:.18!important}}
