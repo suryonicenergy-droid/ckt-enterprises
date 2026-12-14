@@ -146,3 +146,79 @@
   });
 
 })();
+
+  // Subtle, lightweight solar-inspired particle ambience across every page.
+  (() => {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('ckt-particles')) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'ckt-particles';
+    canvas.className = 'ckt-particles';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) { canvas.remove(); return; }
+
+    let width = 0, height = 0, particles = [], frame = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const reducedCount = () => Math.min(42, Math.max(20, Math.round(window.innerWidth / 30)));
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = reducedCount();
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: .7 + Math.random() * 1.25,
+        vx: (Math.random() - .5) * .16,
+        vy: -.08 - Math.random() * .16,
+        phase: Math.random() * Math.PI * 2,
+        gold: Math.random() > .55
+      }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += .008;
+        if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
+        if (p.x < -8) p.x = width + 8;
+        if (p.x > width + 8) p.x = -8;
+        const pulse = .22 + (Math.sin(p.phase) + 1) * .10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold ? 'rgba(242,183,92,' + pulse + ')' : 'rgba(104,177,205,' + pulse + ')';
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 105) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = 'rgba(153,190,204,' + ((1 - distance / 105) * .075) + ')';
+            ctx.lineWidth = .65;
+            ctx.stroke();
+          }
+        }
+      }
+      frame = window.requestAnimationFrame(draw);
+    };
+    const pause = () => {
+      if (document.hidden) window.cancelAnimationFrame(frame);
+      else if (!frame) frame = window.requestAnimationFrame(draw);
+    };
+    resize();
+    frame = window.requestAnimationFrame(draw);
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', pause);
+  })();
