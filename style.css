@@ -378,3 +378,7 @@
 .subsidy-hero-poster{max-width:1040px;margin:clamp(22px,3vw,38px) auto 0;padding:10px;border:1px solid #ffd07870;border-radius:20px;background:linear-gradient(135deg,#ffffff18,#ffffff08);box-shadow:0 18px 50px #020d1d55;}
 .subsidy-hero-poster img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;object-position:center;border-radius:12px;}
 @media(max-width:600px){.subsidy-hero-poster{margin-top:18px;padding:5px;border-radius:13px}.subsidy-hero-poster img{border-radius:9px;max-height:none}}
+
+/* WhatsApp floating action: keep it tappable above page decorations on mobile */
+.whatsapp-float{z-index:99999!important;pointer-events:auto!important;position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;touch-action:manipulation;cursor:pointer}
+.whatsapp-float:before,.whatsapp-float:after{pointer-events:none!important}
