@@ -163,6 +163,23 @@
           </article>
         </div>
         <p class="ckt-reviews-note">Displayed excerpts are from publicly surfaced Google review feedback. Reviewer names are not shown here. Rating and review count may change; check Google for the latest details.</p>
+
+        <div class="ckt-review-submit-panel">
+          <div class="ckt-review-submit-copy">
+            <span class="eyebrow eyebrow-dark">YOUR EXPERIENCE MATTERS</span>
+            <h3>Had a solar experience with us?</h3>
+            <p>Share your honest feedback. We’ll receive it on WhatsApp, review it, and—with your permission—may feature it on this website.</p>
+          </div>
+          <form id="cktReviewForm" class="ckt-review-form">
+            <label>Your name <input name="reviewerName" type="text" maxlength="70" placeholder="Enter your name" required></label>
+            <label>City / District <input name="reviewerCity" type="text" maxlength="70" placeholder="Your city" required></label>
+            <label>Your rating <select name="reviewRating" required><option value="">Select rating</option><option value="5">★★★★★ — Excellent (5)</option><option value="4">★★★★ — Very good (4)</option><option value="3">★★★ — Good (3)</option><option value="2">★★ — Fair (2)</option><option value="1">★ — Needs improvement (1)</option></select></label>
+            <label class="ckt-review-message">Your feedback <textarea name="reviewText" rows="4" maxlength="700" placeholder="Tell us about your experience with CKT Enterprises..." required></textarea></label>
+            <label class="ckt-review-consent"><input type="checkbox" name="reviewConsent" required><span>I give CKT Enterprises permission to consider publishing this feedback on its website with my name and city.</span></label>
+            <button class="button button-gold" type="submit">Submit feedback on WhatsApp ↗</button>
+            <p class="ckt-review-form-status" id="cktReviewStatus" role="status" aria-live="polite">Your feedback is sent only after you press Send in WhatsApp. It will not appear publicly until reviewed.</p>
+          </form>
+        </div>
       </div>
     </section>
 
