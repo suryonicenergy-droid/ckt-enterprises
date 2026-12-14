@@ -205,13 +205,13 @@
       particles=Array.from({length:countForScreen()},()=>({
         x:Math.random()*width,y:Math.random()*height,
         r:.65+Math.random()*1.15,
-        vx:(Math.random()-.5)*.10,vy:-.035-Math.random()*.09,
+        vx:(Math.random()-.5)*.10,vy:-.22-Math.random()*.20,
         phase:Math.random()*Math.PI*2,
         hue:[42,190,205,265,330][Math.floor(Math.random()*5)]
       }));
     };
     const drawSun=(time)=>{
-      const travel=(time*.000012)%(width+260);
+      const travel=(time*.024)%(width+260);
       const sx=width+100-travel, sy=Math.max(82,height*.19)+Math.sin(time*.00018)*13;
       const radius=Math.min(33,Math.max(23,width*.035));
       ctx.save();
@@ -248,7 +248,7 @@
         const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.phase+=.006;
         if(p.y<-8){p.y=height+8;p.x=Math.random()*width;}
         if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;
-        const alpha=.10+(Math.sin(p.phase)+1)*.045;
+        const alpha=.18+(Math.sin(p.phase)+1)*.10;
         ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
         ctx.fillStyle='hsla('+p.hue+',68%,68%,'+alpha+')';ctx.fill();
         for(let j=i+1;j<particles.length;j++){
