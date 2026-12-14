@@ -609,3 +609,14 @@ canvas.ckt-particles,.ckt-particles{
 body{position:relative}
 @media(max-width:760px){.ckt-particles{opacity:.15!important}}
 @media(prefers-reduced-motion:reduce){.ckt-particles{opacity:.18!important}}
+
+
+/* Founder portrait in homepage About section */
+.about-photo.founder-photo{background:#09243e}
+.about-photo.founder-photo img{object-position:center 28%;}
+.about-photo.founder-photo:after{background:linear-gradient(180deg,transparent 42%,rgba(5,24,42,.18) 58%,rgba(5,24,42,.92) 100%)}
+.founder-photo-caption{position:absolute;z-index:1;left:clamp(16px,3vw,28px);right:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,27px);display:flex;flex-direction:column;gap:5px;color:#fff;text-shadow:0 2px 12px #00101f80}
+.founder-photo-caption span{font-size:9px;font-weight:800;letter-spacing:.2em;color:#ffd58a}
+.founder-photo-caption strong{font:800 clamp(18px,2.1vw,25px)/1.15 var(--display);letter-spacing:-.03em}
+.founder-photo-caption small{font-size:11px;color:#e2edf4;font-weight:600}
+@media(max-width:760px){.about-visual{min-height:390px}.about-photo.founder-photo{inset:0 25px 30px 0}.founder-photo-caption{left:15px;right:12px;bottom:15px}.founder-photo-caption strong{font-size:19px}.founder-photo-caption small{font-size:10px}}
