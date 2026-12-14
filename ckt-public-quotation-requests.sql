@@ -14,6 +14,12 @@ create table if not exists public.ckt_quote_requests (
   status text not null default 'new' check (status in ('new','contacted','quoted','closed')),
   created_at timestamptz not null default now()
 );
+-- Keep this schema compatible with the current public form and older installations.
+alter table public.ckt_quote_requests
+  add column if not exists system_category text,
+  add column if not exists estimated_price numeric(12,2),
+  add column if not exists estimated_subsidy numeric(12,2);
+
 create index if not exists ckt_quote_requests_created_idx on public.ckt_quote_requests(created_at desc);
 create index if not exists ckt_quote_requests_mobile_idx on public.ckt_quote_requests(mobile);
 alter table public.ckt_quote_requests enable row level security;
