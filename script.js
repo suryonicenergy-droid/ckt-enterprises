@@ -214,7 +214,7 @@
       frame = window.requestAnimationFrame(draw);
     };
     const pause = () => {
-      if (document.hidden) window.cancelAnimationFrame(frame);
+      if (document.hidden) { window.cancelAnimationFrame(frame); frame = 0; }
       else if (!frame) frame = window.requestAnimationFrame(draw);
     };
     resize();
