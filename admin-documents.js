@@ -7,7 +7,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const today=()=>new Date().toISOString().slice(0,10);
 const db=window.supabase.createClient(window.CKT_SUPABASE_URL,window.CKT_SUPABASE_ANON_KEY);
-let projects=[],payments=[],quotes=[],enquiries=[];
+let projects=[],payments=[],quotes=[],enquiries=[],quoteRequests=[];
 function msg(s){const el=$('pageStatus');if(el)el.textContent=s}
 function table(rows,heads){return '<div class="tablewrap"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'}
 function pdf(title,number,lines,filename){
@@ -70,6 +70,8 @@ async function load(){
  if(page==='quotations'){
   const q=await db.from('ckt_quotations').select('*').order('quote_date',{ascending:false});
   if(q.error)throw q.error;quotes=q.data||[];
+  const requests=await db.from('ckt_quote_requests').select('*').order('created_at',{ascending:false}).limit(500);
+  if(requests.error)throw requests.error;quoteRequests=requests.data||[];
   renderQuotes();
  }else renderPayments();
 }
@@ -103,6 +105,7 @@ function renderPayments(){
 }
 function renderQuotes(){
  $('pageContent').innerHTML=
+ '<section class="card"><h2>Website Quotation Requests</h2><p class="muted">Customers who submitted the public website form. Contact them and prepare a confirmed quotation below.</p>'+table(quoteRequests.map(r=>'<tr><td>'+esc(r.request_no||('CKT-REQ-'+r.id))+'<br>'+esc(new Date(r.created_at).toLocaleString('en-IN'))+'</td><td><b>'+esc(r.customer_name)+'</b><br><a href="tel:'+esc(r.mobile)+'">'+esc(r.mobile)+'</a><br>'+esc(r.city)+'</td><td>'+esc(r.property_type)+'<br>'+esc(r.system_capacity)+' · '+esc(r.system_type)+'</td><td>'+money(r.monthly_bill)+'</td><td>'+esc(r.notes||'—')+'</td></tr>').join('')||'<tr><td colspan="5">No website quotation requests yet.</td></tr>',['Request / Date','Customer / Contact','Requirement','Monthly Bill','Notes'])+'</section>'+
  '<section class="card"><h2>Create Customer Quotation</h2><p class="muted">Save a quotation and download a professional PDF copy for the customer.</p>'+
  '<form id="quoteForm"><div class="follow-fields"><label>Link enquiry (optional)<select class="field" id="quoteEnquiry"><option value="">Choose enquiry</option>'+enquiries.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+' · '+esc(e.mobile)+'</option>').join('')+'</select></label>'+
  '<label>Customer name<input class="field" id="quoteName" required></label><label>Mobile<input class="field" id="quoteMobile" required inputmode="tel"></label><label>City<input class="field" id="quoteCity"></label>'+
