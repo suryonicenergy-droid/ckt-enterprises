@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-labelledby="title desc">
+<title id="title">CKT Enterprises</title><desc id="desc">Solar roof, sun and clean energy company wordmark</desc>
+<defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd34f"/><stop offset="1" stop-color="#f28b22"/></linearGradient><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1976b9"/><stop offset="1" stop-color="#092b52"/></linearGradient></defs>
+<g transform="translate(8 9)">
+<circle cx="67" cy="39" r="25" fill="url(#sun)"/>
+<g stroke="#f2a12b" stroke-width="4" stroke-linecap="round"><path d="M67 2v-7M67 83v-7M30 39h-8M112 39h-8M41 13l-6-6M99 71l-6-6M93 13l6-6M41 65l-6 6"/></g>
+<path d="M7 76 66 29l59 47" fill="none" stroke="#0b3158" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 67 65 43l34 27-10 34H43z" fill="url(#panel)" stroke="#0b3158" stroke-width="3"/>
+<path d="M48 62 92 98M65 49 107 84M39 82l58 0M49 70l51 0" fill="none" stroke="#b9ddf1" stroke-width="2.6"/>
+<path d="M10 112c27 12 76 12 111-3" fill="none" stroke="#38a16a" stroke-width="7" stroke-linecap="round"/>
+<path d="M105 107c8-15 20-18 30-15-4 14-14 22-30 20" fill="#38a16a"/>
+</g>
+<text x="160" y="80" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="900" letter-spacing="-3" fill="#0b2d50">CKT</text>
+<text x="164" y="117" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="800" letter-spacing="5.5" fill="#27945c">ENTERPRISES</text>
+<path d="M162 130H498" stroke="#e6a12e" stroke-width="3" stroke-linecap="round"/>
+</svg>
