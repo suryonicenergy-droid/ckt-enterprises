@@ -382,3 +382,13 @@
 /* WhatsApp floating action: keep it tappable above page decorations on mobile */
 .whatsapp-float{z-index:99999!important;pointer-events:auto!important;position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;touch-action:manipulation;cursor:pointer}
 .whatsapp-float:before,.whatsapp-float:after{pointer-events:none!important}
+
+
+/* Homepage hero: use the approved CKT promotional poster as the complete hero visual */
+.hero-poster-only{min-height:0!important;padding:clamp(18px,3vw,34px) 0!important;background:radial-gradient(ellipse at 50% 0%,#1a6785 0%,transparent 58%),linear-gradient(125deg,#061a35 0%,#0b4264 55%,#102c50 100%)!important;overflow:hidden}
+.hero-poster-only .hero-poster-wrap{width:min(100% - 32px,1440px);margin:0 auto;position:relative;z-index:2}
+.hero-poster-only .hero-poster-link{display:block;border-radius:clamp(12px,1.8vw,24px);overflow:hidden;border:1px solid #ffd27a88;box-shadow:0 24px 70px #00132688,0 0 0 5px #ffffff0b;transition:transform .35s ease,box-shadow .35s ease}
+.hero-poster-only .hero-poster-link:hover{transform:translateY(-3px);box-shadow:0 30px 80px #001326aa,0 0 0 5px #ffffff12}
+.hero-poster-only .hero-poster-link img{display:block;width:100%;height:auto;max-height:calc(100svh - 118px);object-fit:contain;object-position:center}
+@media(max-width:760px){.hero-poster-only{padding:12px 0 18px!important}.hero-poster-only .hero-poster-wrap{width:calc(100% - 20px)}.hero-poster-only .hero-poster-link{border-radius:12px}.hero-poster-only .hero-poster-link img{max-height:none}}
+@media(prefers-reduced-motion:reduce){.hero-poster-only .hero-poster-link{transition:none}}
