@@ -79,4 +79,40 @@
       if (!opened) window.location.href = whatsappUrl;
     });
   }
+
+  // Solar calculator: indicative estimate for each calculator instance.
+  document.querySelectorAll('.solar-calculator').forEach(form => {
+    const results = form.parentElement.querySelector('.calc-results');
+    if (!results) return;
+    const money = value => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
+    const setText = (selector,value) => { const node=results.querySelector(selector); if(node) node.textContent=value; };
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const bill = Number(form.elements.bill.value);
+      const rate = Number(form.elements.rate.value);
+      const selected = form.elements.capacity.value;
+      const type = form.elements.customerType.value;
+      const error = form.querySelector('.calc-error');
+      if (!Number.isFinite(bill) || bill <= 0 || !Number.isFinite(rate) || rate <= 0 || rate > 50) {
+        if(error) error.textContent='Please enter a valid bill and electricity rate.';
+        return;
+      }
+      if(error) error.textContent='';
+      const monthlyUnits = bill / rate;
+      const capacity = selected === 'auto' ? Math.min(10,Math.max(1,Math.ceil(monthlyUnits/120))) : Number(selected);
+      const generation = capacity * 120;
+      const savings = Math.min(monthlyUnits,generation) * rate;
+      const subsidy = type === 'residential' ? (capacity===1?40000:capacity===2?80000:98000) : 0;
+      setText('.calc-capacity',capacity+' kW recommended');
+      setText('.calc-generation',Math.round(generation).toLocaleString('en-IN')+' units');
+      setText('.calc-savings',money(savings)+'/month');
+      setText('.calc-subsidy',money(subsidy));
+      setText('.calc-category',type==='residential'?'Residential (indicative)':'Not applicable');
+      const summary = results.querySelector('.calc-summary');
+      if(summary) summary.textContent='Estimated usage: '+Math.round(monthlyUnits).toLocaleString('en-IN')+' units/month. Actual system sizing, generation, savings and subsidy depend on site survey, DISCOM rules and government approval.';
+      const wa=results.querySelector('.calc-whatsapp');
+      if(wa) wa.href='https://wa.me/919555866196?text='+encodeURIComponent('Hello CKT Enterprises, please help me with this solar estimate. Monthly bill: '+money(bill)+'. Rate: '+rate+' per unit. Suggested capacity: '+capacity+' kW. Estimated generation: '+Math.round(generation)+' units/month. Estimated savings: '+money(savings)+'/month. Indicative subsidy: '+money(subsidy)+'. Please contact me.');
+    });
+  });
+
 })();
