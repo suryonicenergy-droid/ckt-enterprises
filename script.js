@@ -51,6 +51,35 @@
     revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
+  
+  // Customer feedback form: send the review to the business for moderation before publication.
+  const cktReviewForm = document.getElementById('cktReviewForm');
+  if (cktReviewForm) {
+    cktReviewForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!cktReviewForm.reportValidity()) return;
+      const data = new FormData(cktReviewForm);
+      const value = key => String(data.get(key) || '').trim();
+      const reviewMessage = [
+        'Hello CKT Enterprises, I would like to submit customer feedback for your website.',
+        '',
+        'Name: ' + value('reviewerName'),
+        'City / District: ' + value('reviewerCity'),
+        'Rating: ' + value('reviewRating') + '/5',
+        'Feedback: ' + value('reviewText'),
+        'Permission to consider publishing with my name and city: Yes',
+        '',
+        'Please review my feedback before publishing.'
+      ].join('\\n');
+      const reviewUrl = 'https://api.whatsapp.com/send?phone=919555866196&text=' + encodeURIComponent(reviewMessage);
+      const reviewStatus = document.getElementById('cktReviewStatus');
+      if (reviewStatus) reviewStatus.textContent = 'Opening WhatsApp. Please check the message and press Send to submit your feedback.';
+      const opened = window.open(reviewUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) window.location.href = reviewUrl;
+    });
+  }
+
+
   const form = document.getElementById('enquiryForm');
   const status = document.getElementById('formStatus');
   if (form) {
