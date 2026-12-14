@@ -2,6 +2,9 @@
 (() => {
   // Only enable hidden-before-reveal animations after this script has loaded.
   document.documentElement.classList.add('js-ready');
+  const cktDb = window.supabase && window.CKT_SUPABASE_URL && window.CKT_SUPABASE_ANON_KEY
+    ? window.supabase.createClient(window.CKT_SUPABASE_URL, window.CKT_SUPABASE_ANON_KEY)
+    : null;
   const menuButton = document.getElementById('menuBtn');
   const nav = document.getElementById('navLinks');
 
@@ -52,30 +55,33 @@
   }
 
   
-  // Customer feedback form: send the review to the business for moderation before publication.
+  // Customer feedback form: save reviews privately for admin approval.
   const cktReviewForm = document.getElementById('cktReviewForm');
   if (cktReviewForm) {
-    cktReviewForm.addEventListener('submit', event => {
+    cktReviewForm.addEventListener('submit', async event => {
       event.preventDefault();
       if (!cktReviewForm.reportValidity()) return;
       const data = new FormData(cktReviewForm);
       const value = key => String(data.get(key) || '').trim();
-      const reviewMessage = [
-        'Hello CKT Enterprises, I would like to submit customer feedback for your website.',
-        '',
-        'Name: ' + value('reviewerName'),
-        'City / District: ' + value('reviewerCity'),
-        'Rating: ' + value('reviewRating') + '/5',
-        'Feedback: ' + value('reviewText'),
-        'Permission to consider publishing with my name and city: Yes',
-        '',
-        'Please review my feedback before publishing.'
-      ].join('\\n');
-      const reviewUrl = 'https://api.whatsapp.com/send?phone=919555866196&text=' + encodeURIComponent(reviewMessage);
       const reviewStatus = document.getElementById('cktReviewStatus');
-      if (reviewStatus) reviewStatus.textContent = 'Opening WhatsApp. Please check the message and press Send to submit your feedback.';
-      const opened = window.open(reviewUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) window.location.href = reviewUrl;
+      if (!cktDb) {
+        if (reviewStatus) reviewStatus.textContent = 'Review service is temporarily unavailable. Please contact us.';
+        return;
+      }
+      if (reviewStatus) reviewStatus.textContent = 'Submitting your review…';
+      const { error } = await cktDb.from('ckt_reviews').insert({
+        reviewer_name: value('reviewerName'),
+        reviewer_city: value('reviewerCity'),
+        rating: Number(value('reviewRating')),
+        review_text: value('reviewText'),
+        status: 'pending'
+      });
+      if (error) {
+        if (reviewStatus) reviewStatus.textContent = 'Could not save your review. Please try again.';
+        return;
+      }
+      if (reviewStatus) reviewStatus.textContent = 'Thank you! Your review has been submitted for approval.';
+      cktReviewForm.reset();
     });
   }
 
@@ -83,29 +89,31 @@
   const form = document.getElementById('enquiryForm');
   const status = document.getElementById('formStatus');
   if (form) {
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
       const data = new FormData(form);
       const clean = key => String(data.get(key) || '').trim();
-      const message = [
-        'Hello CKT Enterprises, I would like to enquire about solar solutions.',
-        '',
-        'Name: ' + clean('name'),
-        'Mobile: ' + clean('phone'),
-        'City/District: ' + clean('city'),
-        'Property type: ' + clean('property'),
-        'Interested service: ' + clean('service'),
-        'Requirement: ' + (clean('message') || 'Not specified'),
-        '',
-        'Please contact me.'
-      ].join('\n');
-
-      const whatsappUrl = 'https://api.whatsapp.com/send?phone=919555866196&text=' + encodeURIComponent(message);
-      if (status) status.textContent = 'Opening WhatsApp. Please review your details and press Send.';
-      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) window.location.href = whatsappUrl;
+      if (!cktDb) {
+        if (status) status.textContent = 'Enquiry service is temporarily unavailable. Please contact us directly.';
+        return;
+      }
+      if (status) status.textContent = 'Saving your enquiry…';
+      const { error } = await cktDb.from('ckt_enquiries').insert({
+        name: clean('name'),
+        mobile: clean('phone'),
+        city: clean('city'),
+        property_type: clean('property'),
+        service: clean('service'),
+        message: clean('message'),
+        status: 'new'
+      });
+      if (error) {
+        if (status) status.textContent = 'Could not save your enquiry. Please try again or contact us directly.';
+        return;
+      }
+      if (status) status.textContent = 'Your enquiry has been saved successfully. Our team will contact you soon.';
+      form.reset();
     });
   }
 
