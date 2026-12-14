@@ -30,3 +30,6 @@ td{background:#fff;font-size:13px}tbody tr:nth-child(even) td{background:#f6f9fc
 .notice{border-radius:14px;line-height:1.65}
 @media(max-width:900px){.content{padding:0 14px 24px}.content>.heading{margin:0 -14px 18px;padding:25px 16px;min-height:145px}.content>.heading .pill{right:14px;top:14px;font-size:9px}.topbar{padding:0 14px}.topbar>div:last-child .muted{display:none}.grid{gap:10px}.metric{padding:14px}.metric strong{font-size:24px}}
 @media(max-width:440px){.content>.heading h1{font-size:24px}.card{padding:15px}.metric span{font-size:11px}.metric strong{font-size:22px}}
+
+.top-left{width:100%;}.top-left b{font-size:0;display:flex;align-items:center;gap:10px;order:-1}.top-left b:before{content:"";display:block;width:118px;height:43px;background:url("assets/ckt-enterprises-logo.png") center/contain no-repeat}.top-left b:after{content:"CKT ENTERPRISES";font-size:15px;font-weight:850;letter-spacing:.35px;color:#0b3d5a}
+@media(max-width:900px){.topbar{gap:8px}.top-left{flex:1}.topbar>div:last-child{flex:0 0 auto}.top-left b:before{width:96px;height:38px}.top-left b:after{font-size:12px}}
