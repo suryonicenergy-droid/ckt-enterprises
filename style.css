@@ -83,3 +83,24 @@
 .whatsapp-float{animation:ckt-float 4s ease-in-out infinite}
 .reveal{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.hero,.why-section,.scheme-section,.site-footer,.visual-glow,.visual-ring,.sun-art,.scheme-card,.whatsapp-float,.button-gold{animation:none!important}}
+
+
+/* CKT hero: animated sun-to-rooftop energy transfer */
+.visual-image{isolation:isolate}
+.visual-image>img{position:relative;z-index:0}
+.solar-energy-flow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.solar-energy-flow .solar-sun-orb{transform-origin:500px 68px;animation:ckt-sun-pulse 3.2s ease-in-out infinite}
+.solar-energy-flow .energy-trails{stroke-dasharray:5 10;animation:ckt-energy-dash 1.3s linear infinite;opacity:.9}
+.solar-energy-flow .solar-hit{filter:drop-shadow(0 0 8px #ffe28b);animation:ckt-hit-glow 2s ease-in-out infinite}
+.image-overlay{z-index:1;pointer-events:none}
+.visual-caption{z-index:3}
+@keyframes ckt-sun-pulse{0%,100%{opacity:.88;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes ckt-energy-dash{to{stroke-dashoffset:-30}}
+@keyframes ckt-hit-glow{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:760px){
+  .solar-energy-flow{inset:0}
+  .solar-energy-flow .energy-trails{stroke-width:2.8}
+}
+@media(prefers-reduced-motion:reduce){
+  .solar-energy-flow .solar-sun-orb,.solar-energy-flow .energy-trails,.solar-energy-flow .solar-hit{animation:none!important}
+}
