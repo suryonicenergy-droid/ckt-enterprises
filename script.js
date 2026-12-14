@@ -151,8 +151,10 @@
         if (status) status.textContent = 'Could not save your enquiry. Please try again or contact us directly.';
         return;
       }
-      await buildEnquiryPdf();
-      if (status) status.textContent = 'Enquiry saved successfully. Your preliminary quotation PDF has been downloaded. Our team will contact you soon.';
+      const pdfReady = await buildEnquiryPdf();
+      if (status) status.textContent = pdfReady
+        ? 'Enquiry saved successfully. Your preliminary quotation PDF has been downloaded. Our team will contact you soon.'
+        : 'Enquiry saved successfully, but the PDF could not be generated. Please use Download Preliminary Quotation PDF to try again. Our team will contact you soon.';
       form.reset();
     });
   }
