@@ -184,7 +184,7 @@
 
   // Slow solar ambience: a soft moving sun, solar-panel motif and low-opacity colour particles on every page.
   (() => {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Keep the subtle ambience visible even when the device requests reduced motion.
     if (document.getElementById('ckt-particles')) return;
     const canvas = document.createElement('canvas');
     canvas.id = 'ckt-particles';
