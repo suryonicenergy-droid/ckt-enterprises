@@ -307,3 +307,50 @@
 .emi-main-result small,.emi-breakdown small{display:block;font-size:9px;letter-spacing:.16em;color:#c5d6e1;font-weight:800}.emi-main-result strong{display:block;margin:8px 0;font:800 clamp(32px,5vw,46px)/1 var(--display);color:#ffd080;letter-spacing:-.04em}.emi-main-result span{font-size:11px;color:#d5e1e9}
 .emi-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;padding-top:17px;border-top:1px solid #ffffff2c}.emi-breakdown b{display:block;margin-top:7px;font:800 18px var(--display);color:#fff}.emi-summary{font-size:11px;line-height:1.7;color:#c5d6e1;margin:17px 0 12px}.emi-whatsapp{display:inline-block;color:#ffda9b;font-size:11px;font-weight:800}.emi-panel .calc-disclaimer{margin:16px 0 0}
 @media(max-width:620px){.emi-fields{grid-template-columns:1fr}.emi-submit{width:100%}.emi-results{padding:18px}.emi-breakdown b{font-size:16px}}
+
+
+/* Subsidy hero — leader portraits with a clear Central + Bihar assistance breakdown */
+.subsidy-hero-visual{min-height:0!important;padding:42px 0 48px!important;background-image:radial-gradient(ellipse at 50% 55%,#14627b 0,transparent 48%),linear-gradient(115deg,#06172f 0%,#0a3655 52%,#123f62 100%)!important}
+.subsidy-hero-visual>.container{width:min(100% - 34px,1320px)!important}
+.subsidy-hero-showcase{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) minmax(150px,220px);align-items:center;gap:clamp(14px,2.5vw,34px)}
+.subsidy-leader{margin:0;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-height:345px;border:1px solid #f5d18b66;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#ffffff12,#071b35)}
+.subsidy-leader img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.subsidy-leader-left img{object-position:center 18%}
+.subsidy-leader-right img{object-position:center 12%}
+.subsidy-leader:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#06172fee 86%)}
+.subsidy-leader figcaption{position:relative;z-index:1;padding:16px 12px 14px;text-align:center;display:grid;gap:4px}
+.subsidy-leader figcaption strong{font:800 15px var(--display);color:#fff}
+.subsidy-leader figcaption span{font-size:10px;color:#ffdc9f;font-weight:700}
+.subsidy-hero-center{text-align:center;min-width:0}
+.subsidy-hero-center .eyebrow{margin:auto}
+.subsidy-hero-center h1{font-size:clamp(32px,4vw,52px)!important;max-width:780px!important;margin:17px auto 12px!important}
+.subsidy-hero-center>p{font-size:13px!important;max-width:680px!important;margin:0 auto 18px!important}
+.subsidy-hero-slabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px auto 12px;max-width:760px}
+.subsidy-hero-slabs>div{padding:13px 8px;border:1px solid #ffffff38;border-radius:13px;background:linear-gradient(155deg,#ffffff18,#ffffff08);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;gap:5px}
+.subsidy-hero-slabs small{font-size:10px;color:#ffdc9f;font-weight:800;letter-spacing:.08em}
+.subsidy-hero-slabs b{font:800 clamp(17px,2vw,24px) var(--display);color:#fff}
+.subsidy-hero-slabs span{font-size:9px;line-height:1.45;color:#d5e7ef}
+.subsidy-hero-slabs strong{font-size:12px;color:#ffd078}
+.subsidy-hero-slabs .subsidy-slab-max{background:linear-gradient(145deg,#f3bd5a35,#ffffff12);border-color:#ffd078a6;box-shadow:0 8px 28px #e7aa3b20}
+.subsidy-hero-slabs .subsidy-slab-max strong{font-size:14px}
+.subsidy-hero-center .subsidy-updated{display:inline-flex;margin:8px auto 0!important}
+.subsidy-hero-note{font-size:9px!important;line-height:1.6!important;color:#d6e3ea!important;margin:10px auto 0!important;max-width:720px!important}
+@media(max-width:760px){
+ .subsidy-hero-visual{padding:28px 0 34px!important}
+ .subsidy-hero-showcase{grid-template-columns:1fr 1fr;gap:12px}
+ .subsidy-hero-center{grid-column:1/-1;grid-row:1}
+ .subsidy-hero-center h1{font-size:clamp(30px,8vw,42px)!important}
+ .subsidy-hero-center>p{font-size:12px!important}
+ .subsidy-leader{min-height:195px;border-radius:15px}
+ .subsidy-leader-left img,.subsidy-leader-right img{object-position:center 15%}
+ .subsidy-leader figcaption{padding:10px 5px}
+ .subsidy-leader figcaption strong{font-size:12px}
+ .subsidy-leader figcaption span{font-size:9px}
+ .subsidy-hero-slabs{gap:6px;margin:15px auto 8px}
+ .subsidy-hero-slabs>div{padding:10px 4px;gap:4px}
+ .subsidy-hero-slabs small{font-size:9px}
+ .subsidy-hero-slabs b{font-size:17px}
+ .subsidy-hero-slabs span{font-size:8px}
+ .subsidy-hero-slabs strong{font-size:10px}
+}
+@media(max-width:360px){.subsidy-hero-slabs{grid-template-columns:1fr}.subsidy-hero-slabs>div{padding:9px}.subsidy-leader{min-height:170px}}
