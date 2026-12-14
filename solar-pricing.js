@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const cats=[['ongrid_dcr','On-grid DCR (Subsidy)'],['ongrid_nondcr','On-grid non-DCR (No subsidy)'],['hybrid_dcr','Off-grid / Hybrid DCR (Subsidy)'],['hybrid_nondcr','Off-grid / Hybrid non-DCR (No subsidy)']];
+const money=n=>n==null?'Price on request':'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function start(){let rows=[];try{if(window.supabase&&window.CKT_SUPABASE_URL){const db=window.supabase.createClient(window.CKT_SUPABASE_URL,window.CKT_SUPABASE_ANON_KEY);const q=await db.from('ckt_solar_prices').select('*').eq('active',true).order('capacity_kw');if(!q.error&&q.data?.length)rows=q.data}}catch(e){}
+if(!rows.length){document.getElementById('priceTables').innerHTML='<p class="price-note">Price catalogue is being updated. Please contact CKT Enterprises for the latest rate.</p>';return}
+document.getElementById('priceTables').innerHTML=cats.map(([key,title])=>{const list=rows.filter(x=>x.category===key);if(!list.length)return '';return '<section class="price-card"><h2>'+title+'</h2><div class="tablewrap"><table><thead><tr><th>Capacity</th><th>Solar Price</th><th>Inverter Load</th><th>Subsidy</th></tr></thead><tbody>'+list.map(x=>'<tr><td>'+x.capacity_kw+' kW</td><td><b>'+money(x.solar_price)+'</b></td><td>'+esc(x.inverter_load||'—')+'</td><td>'+(x.subsidy_amount==null?'No':money(x.subsidy_amount))+'</td></tr>').join('')+'</tbody></table></div></section>'}).join('')+'<p class="price-note">Brand options listed in the source sheet: UTL, Waaree, Loom, Adani and Tata. The source mentions an additional ₹15,000 for brands; confirm applicability with CKT before ordering. Extra battery is separately mentioned at ₹6,50,000 in the source sheet. Final price, technical design, subsidy eligibility and availability are confirmed after site assessment.</p>';
+}
+document.addEventListener('DOMContentLoaded',start);
+})();
