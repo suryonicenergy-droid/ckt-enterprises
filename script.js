@@ -1,5 +1,7 @@
 // CKT Enterprises — navigation, accessible reveal effects and WhatsApp enquiries
 (() => {
+  // Only enable hidden-before-reveal animations after this script has loaded.
+  document.documentElement.classList.add('js-ready');
   const menuButton = document.getElementById('menuBtn');
   const nav = document.getElementById('navLinks');
 
