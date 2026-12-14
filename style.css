@@ -199,3 +199,14 @@
 .calc-page-hero .eyebrow{color:#f6d99e}
 @media(max-width:760px){.solar-calc-section{padding:55px 0}.solar-calc-layout{grid-template-columns:1fr}.solar-calculator{padding:20px;gap:13px}.calc-results{padding:21px}.calc-result-grid strong{font-size:18px}.calc-page-hero{padding:42px 0 32px}}
 @media(max-width:420px){.solar-calculator{grid-template-columns:1fr}.calc-result-grid{gap:9px}.calc-result-grid>div{padding:12px}.calc-results-top{align-items:flex-start;flex-direction:column}}
+
+
+/* Commercial solar card: dedicated high-contrast treatment for readable text */
+.solution-commercial{background:linear-gradient(145deg,#123f60 0%,#075078 58%,#176b78 100%)!important;border:1px solid #176b78!important;color:#fff!important;}
+.solution-commercial .solution-icon{background:#ffffff20!important;color:#ffd27e!important;border:1px solid #ffffff26;}
+.solution-commercial .card-index{color:#f4cf8d!important;}
+.solution-commercial h3{color:#fff!important;}
+.solution-commercial p{color:#e2edf4!important;}
+.solution-commercial>a{color:#fff!important;border-color:#ffffff55!important;}
+.solution-commercial>a span{color:#ffd27e!important;}
+.solution-commercial:hover{box-shadow:0 24px 48px #07507838!important;}
