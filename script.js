@@ -116,7 +116,7 @@
   });
 
 
-  // Indicative solar-loan EMI calculator using the user's provisional rate slabs.
+  // Indicative solar-loan EMI calculator using flat interest and provisional rate slabs.
   document.querySelectorAll('.emi-calculator').forEach(form => {
     const panel=form.closest('.emi-panel');
     const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
@@ -132,17 +132,16 @@
       }
       if(error)error.textContent='';
       const annualRate=amount<=200000?5.75:7.65;
-      const monthlyRate=annualRate/1200;
-      const emi=amount*monthlyRate*Math.pow(1+monthlyRate,months)/(Math.pow(1+monthlyRate,months)-1);
-      const total=emi*months;
-      const interest=total-amount;
+      const interest=amount*(annualRate/100)*(months/12);
+      const total=amount+interest;
+      const emi=total/months;
       put('.emi-monthly',money(emi)+'/month');
       put('.emi-rate-applied', 'Assumed interest rate: '+annualRate.toFixed(2)+'% p.a. · '+months+' months');
       put('.emi-interest',money(interest));
       put('.emi-total',money(total));
-      put('.emi-summary','Loan amount '+money(amount)+' over '+months+' months. EMI is calculated on a reducing balance; actual bank charges may change the amount.');
+      put('.emi-summary','Loan amount '+money(amount)+' over '+months+' months. EMI is calculated using flat interest on the original loan amount; actual bank charges may change the amount.');
       const link=panel.querySelector('.emi-whatsapp');
-      if(link)link.href='https://wa.me/919555866196?text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Indicative assumed rate: '+annualRate.toFixed(2)+'% p.a. Estimated EMI: '+money(emi)+'/month. Please confirm actual bank interest rate and eligibility.');
+      if(link)link.href='https://wa.me/919555866196?text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Indicative assumed rate: '+annualRate.toFixed(2)+'% p.a. Estimated flat-rate EMI: '+money(emi)+'/month. Please confirm actual bank interest rate and eligibility.');
     });
   });
 
