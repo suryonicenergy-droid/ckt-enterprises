@@ -416,3 +416,79 @@
 @media(max-width:760px){.authorisation-inner{min-height:0;align-items:stretch;flex-direction:column;gap:12px;padding-top:13px;padding-bottom:13px}.authorisation-brand{gap:11px}.authorisation-mark{width:36px;height:36px;font-size:20px}.authorisation-kicker{font-size:8px}.authorisation-copy strong{font-size:13px}.authorisation-copy small{font-size:10px}.authorisation-stats{justify-content:space-between;padding-left:47px;gap:10px}.authorisation-proof{margin:0;padding-left:12px;gap:8px}.authorisation-proof b{font-size:29px}.authorisation-proof span{font-size:8px}.authorisation-seal{padding:8px 10px}.authorisation-seal b{font-size:9px}}
 @media(max-width:380px){.authorisation-copy strong{font-size:11px}.authorisation-copy small{font-size:9px}.authorisation-stats{padding-left:0}.authorisation-proof b{font-size:26px}.authorisation-seal{gap:5px;padding:7px 8px}.authorisation-seal b{font-size:8px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.authorisation-strip:before{background:radial-gradient(ellipse at 18% 50%,#eab65b24,transparent 34%)}}
+
+
+/* Refined homepage poster hero: section hugs the artwork, with a restrained premium finish */
+.hero.hero-poster-only{
+  display:block!important;
+  width:100%;
+  min-height:0!important;
+  height:auto!important;
+  padding:clamp(10px,1.5vw,18px) 0!important;
+  margin:0!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,#1c7890 0%,#0d4565 42%,transparent 76%),
+    linear-gradient(120deg,#06182f 0%,#0b3654 52%,#081f3b 100%)!important;
+  overflow:hidden;
+}
+.hero.hero-poster-only .hero-poster-wrap{
+  display:block;
+  width:min(calc(100% - 28px),1120px)!important;
+  max-width:1120px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+.hero.hero-poster-only .hero-poster-link{
+  position:relative;
+  isolation:isolate;
+  display:block;
+  width:100%;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:hidden;
+  border:1px solid #f6d28b!important;
+  border-radius:clamp(12px,1.6vw,20px)!important;
+  background:#071a2d;
+  box-shadow:0 12px 34px #00101f70,0 0 0 1px #ffffff18,0 0 26px #f3c66b22!important;
+  animation:cktPosterFloat 6s ease-in-out infinite,cktPosterGlow 5s ease-in-out infinite;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.hero.hero-poster-only .hero-poster-link:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:-30% auto -30% -55%;
+  width:34%;
+  pointer-events:none;
+  transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,#ffffff24,transparent);
+  animation:cktPosterShimmer 7s ease-in-out infinite;
+}
+.hero.hero-poster-only .hero-poster-link img{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center;
+  border-radius:inherit;
+}
+.hero.hero-poster-only .hero-poster-link:hover{
+  transform:translateY(-4px) scale(1.003);
+  box-shadow:0 20px 48px #00101f88,0 0 0 1px #ffe1a3,0 0 34px #f3c66b38!important;
+}
+@keyframes cktPosterFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes cktPosterGlow{0%,100%{filter:drop-shadow(0 0 0 #f5c96b00)}50%{filter:drop-shadow(0 0 10px #f5c96b35)}}
+@keyframes cktPosterShimmer{0%,65%{left:-55%;opacity:0}72%{opacity:1}88%,100%{left:125%;opacity:0}}
+@media(max-width:760px){
+  .hero.hero-poster-only{padding:8px 0 12px!important}
+  .hero.hero-poster-only .hero-poster-wrap{width:calc(100% - 16px)!important}
+  .hero.hero-poster-only .hero-poster-link{border-radius:12px!important;animation:cktPosterGlow 5s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero.hero-poster-only .hero-poster-link,
+  .hero.hero-poster-only .hero-poster-link:after{animation:none!important;transition:none!important}
+}
