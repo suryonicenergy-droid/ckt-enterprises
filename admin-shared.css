@@ -49,3 +49,7 @@ td{background:#fff;font-size:13px}tbody tr:nth-child(even) td{background:#f6f9fc
 body[data-page="dashboard"] .content>.heading{display:none}
 body[data-page="dashboard"] .content{padding-top:22px}
 @media(max-width:900px){body[data-page="dashboard"] .content{padding-top:14px}}
+
+/* Follow-up workspace */
+.follow-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.follow-fields label{display:grid;gap:7px;font-size:12px;font-weight:750;color:#36566a}.follow-fields .field{width:100%;min-width:0}.overdue-pill{background:#fff0e9;color:#b34b20}
+@media(max-width:760px){.follow-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.follow-fields{grid-template-columns:1fr}}
