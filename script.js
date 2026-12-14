@@ -115,4 +115,35 @@
     });
   });
 
+
+  // Indicative solar-loan EMI calculator using the user's provisional rate slabs.
+  document.querySelectorAll('.emi-calculator').forEach(form => {
+    const panel=form.closest('.emi-panel');
+    const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
+    const put=(selector,value)=>{const el=panel.querySelector(selector);if(el)el.textContent=value;};
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const amount=Number(form.elements.loanAmount.value);
+      const months=Number(form.elements.loanTenure.value);
+      const error=panel.querySelector('.emi-error');
+      if(!Number.isFinite(amount)||amount<1000||amount>10000000||!Number.isFinite(months)||months<1){
+        if(error)error.textContent='Please enter a loan amount between ₹1,000 and ₹1 crore.';
+        return;
+      }
+      if(error)error.textContent='';
+      const annualRate=amount<=200000?5.75:7.65;
+      const monthlyRate=annualRate/1200;
+      const emi=amount*monthlyRate*Math.pow(1+monthlyRate,months)/(Math.pow(1+monthlyRate,months)-1);
+      const total=emi*months;
+      const interest=total-amount;
+      put('.emi-monthly',money(emi)+'/month');
+      put('.emi-rate-applied', 'Assumed interest rate: '+annualRate.toFixed(2)+'% p.a. · '+months+' months');
+      put('.emi-interest',money(interest));
+      put('.emi-total',money(total));
+      put('.emi-summary','Loan amount '+money(amount)+' over '+months+' months. EMI is calculated on a reducing balance; actual bank charges may change the amount.');
+      const link=panel.querySelector('.emi-whatsapp');
+      if(link)link.href='https://wa.me/919555866196?text='+encodeURIComponent('Hello CKT Enterprises, I want details about solar loan options. Loan amount: '+money(amount)+'. Tenure: '+months+' months. Indicative assumed rate: '+annualRate.toFixed(2)+'% p.a. Estimated EMI: '+money(emi)+'/month. Please confirm actual bank interest rate and eligibility.');
+    });
+  });
+
 })();
