@@ -45,3 +45,7 @@ td{background:#fff;font-size:13px}tbody tr:nth-child(even) td{background:#f6f9fc
 .dashboard-table-card table{min-width:650px}
 @media(max-width:900px){.welcome-panel{min-height:150px;padding:23px 18px}.welcome-mark{font-size:21px;padding:13px}.welcome-mark span{font-size:7px}.dashboard-metrics .metric{min-height:120px}.dashboard-metrics .metric strong{font-size:29px}.quick-actions{grid-template-columns:1fr}.quick-actions a{padding:13px}.dashboard-table-card{padding:16px}}
 @media(max-width:520px){.welcome-mark{display:none}.section-head{align-items:flex-start}.live-label{font-size:9px;padding:6px 8px}.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-metrics .metric{min-height:112px;padding:13px 12px}.dashboard-metrics .metric strong{font-size:26px}.dashboard-metrics .metric span{font-size:11px}.dashboard-table-card .section-head{flex-wrap:wrap}.text-link{margin-top:2px}}
+
+body[data-page="dashboard"] .content>.heading{display:none}
+body[data-page="dashboard"] .content{padding-top:22px}
+@media(max-width:900px){body[data-page="dashboard"] .content{padding-top:14px}}
