@@ -182,7 +182,7 @@
 
 })();
 
-  // Subtle, lightweight solar-inspired particle ambience across every page.
+  // Slow solar ambience: a soft moving sun, solar-panel motif and low-opacity colour particles on every page.
   (() => {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (document.getElementById('ckt-particles')) return;
@@ -194,66 +194,79 @@
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) { canvas.remove(); return; }
 
-    let width = 0, height = 0, particles = [], frame = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const reducedCount = () => Math.min(42, Math.max(20, Math.round(window.innerWidth / 30)));
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = width + 'px';
-      canvas.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = reducedCount();
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: .7 + Math.random() * 1.25,
-        vx: (Math.random() - .5) * .16,
-        vy: -.08 - Math.random() * .16,
-        phase: Math.random() * Math.PI * 2,
-        gold: Math.random() > .55
+    let width=0,height=0,particles=[],frame=0,dpr=1,start=0;
+    const countForScreen=()=>Math.min(34,Math.max(16,Math.round(window.innerWidth/36)));
+    const resize=()=>{
+      width=window.innerWidth;height=window.innerHeight;
+      dpr=Math.min(window.devicePixelRatio||1,1.35);
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      canvas.style.width=width+'px';canvas.style.height=height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      particles=Array.from({length:countForScreen()},()=>({
+        x:Math.random()*width,y:Math.random()*height,
+        r:.65+Math.random()*1.15,
+        vx:(Math.random()-.5)*.10,vy:-.035-Math.random()*.09,
+        phase:Math.random()*Math.PI*2,
+        hue:[42,190,205,265,330][Math.floor(Math.random()*5)]
       }));
     };
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.phase += .008;
-        if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
-        if (p.x < -8) p.x = width + 8;
-        if (p.x > width + 8) p.x = -8;
-        const pulse = .22 + (Math.sin(p.phase) + 1) * .10;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.gold ? 'rgba(242,183,92,' + pulse + ')' : 'rgba(104,177,205,' + pulse + ')';
-        ctx.fill();
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x, dy = p.y - q.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          if (distance < 105) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = 'rgba(153,190,204,' + ((1 - distance / 105) * .075) + ')';
-            ctx.lineWidth = .65;
-            ctx.stroke();
+    const drawSun=(time)=>{
+      const travel=(time*.000012)%(width+260);
+      const sx=width+100-travel, sy=Math.max(82,height*.19)+Math.sin(time*.00018)*13;
+      const radius=Math.min(33,Math.max(23,width*.035));
+      ctx.save();
+      ctx.translate(sx,sy);
+      ctx.rotate(time*.000035);
+      for(let i=0;i<12;i++){
+        ctx.rotate(Math.PI/6);
+        ctx.beginPath();ctx.moveTo(0,-radius-8);ctx.lineTo(0,-radius-15);
+        ctx.strokeStyle='rgba(245,190,91,.12)';ctx.lineWidth=1.4;ctx.stroke();
+      }
+      const glow=ctx.createRadialGradient(0,0,2,0,0,radius*2.5);
+      glow.addColorStop(0,'rgba(255,202,104,.15)');
+      glow.addColorStop(.55,'rgba(255,190,83,.055)');
+      glow.addColorStop(1,'rgba(255,190,83,0)');
+      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,radius*2.5,0,Math.PI*2);ctx.fill();
+      const core=ctx.createRadialGradient(-radius*.3,-radius*.35,2,0,0,radius);
+      core.addColorStop(0,'rgba(255,229,166,.23)');core.addColorStop(1,'rgba(242,174,66,.13)');
+      ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    };
+    const drawPanel=(time)=>{
+      const x=width*.075+Math.sin(time*.00016)*9,y=height*.76+Math.cos(time*.00013)*7;
+      ctx.save();ctx.translate(x,y);ctx.rotate(-.10);
+      ctx.fillStyle='rgba(76,157,190,.055)';ctx.strokeStyle='rgba(76,157,190,.14)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(54,-5);ctx.lineTo(65,25);ctx.lineTo(10,30);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(18,-2);ctx.lineTo(27,28);ctx.moveTo(37,-3);ctx.lineTo(45,27);ctx.moveTo(4,14);ctx.lineTo(60,10);ctx.stroke();
+      ctx.restore();
+    };
+    const draw=(time)=>{
+      if(!start)start=time;
+      ctx.clearRect(0,0,width,height);
+      drawSun(time-start);drawPanel(time-start);
+      for(let i=0;i<particles.length;i++){
+        const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.phase+=.006;
+        if(p.y<-8){p.y=height+8;p.x=Math.random()*width;}
+        if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;
+        const alpha=.10+(Math.sin(p.phase)+1)*.045;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='hsla('+p.hue+',68%,68%,'+alpha+')';ctx.fill();
+        for(let j=i+1;j<particles.length;j++){
+          const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+          if(d<92){
+            ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+            ctx.strokeStyle='rgba(122,174,196,'+((1-d/92)*.035)+')';
+            ctx.lineWidth=.55;ctx.stroke();
           }
         }
       }
-      frame = window.requestAnimationFrame(draw);
+      frame=window.requestAnimationFrame(draw);
     };
-    const pause = () => {
-      if (document.hidden) { window.cancelAnimationFrame(frame); frame = 0; }
-      else if (!frame) frame = window.requestAnimationFrame(draw);
+    const pause=()=>{
+      if(document.hidden){window.cancelAnimationFrame(frame);frame=0;}
+      else if(!frame)frame=window.requestAnimationFrame(draw);
     };
-    resize();
-    frame = window.requestAnimationFrame(draw);
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', pause);
+    resize();frame=window.requestAnimationFrame(draw);
+    window.addEventListener('resize',resize,{passive:true});
+    document.addEventListener('visibilitychange',pause);
   })();
