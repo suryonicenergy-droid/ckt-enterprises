@@ -1,1 +1,40 @@
-const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');menuButton?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton?.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();const form=document.getElementById('enquiry-form');form?.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message='Hello CKT Enterprises, I would like to enquire about solar solutions.\n\nName: '+String(data.get('name')).trim()+'\nMobile: '+String(data.get('phone')).trim()+'\nLocation: '+String(data.get('location')).trim()+'\nRequirement: '+String(data.get('system')).trim()+'\n\nPlease contact me.';form.querySelector('.form-status').textContent='Opening WhatsApp with your enquiry…';window.open('https://wa.me/919555861196?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')});
+// CKT Enterprises website interactions
+const menuButton = document.getElementById('menuBtn');
+const nav = document.getElementById('navLinks');
+
+menuButton?.addEventListener('click', () => {
+  const open = nav?.classList.toggle('open') ?? false;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.textContent = open ? '×' : '☰';
+});
+
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+  if (menuButton) menuButton.textContent = '☰';
+}));
+
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+const form = document.getElementById('enquiryForm');
+form?.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+
+  const data = new FormData(form);
+  const message = [
+    'Hello CKT Enterprises, I would like to enquire about solar solutions.',
+    '',
+    'Name: ' + String(data.get('name') || '').trim(),
+    'Mobile: ' + String(data.get('phone') || '').trim(),
+    'City/District: ' + String(data.get('city') || '').trim(),
+    'Service: ' + String(data.get('service') || '').trim(),
+    'Requirement: ' + (String(data.get('message') || '').trim() || 'Not specified'),
+    '',
+    'Please contact me.'
+  ].join('\n');
+
+  const whatsappUrl = 'https://wa.me/919555866196?text=' + encodeURIComponent(message);
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+});
