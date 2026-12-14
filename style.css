@@ -394,16 +394,25 @@
 @media(prefers-reduced-motion:reduce){.hero-poster-only .hero-poster-link{transition:none}}
 
 
-/* Premium authorisation trust strip */
-.authorisation-strip{position:relative;z-index:49;background:linear-gradient(100deg,#09243e 0%,#104766 58%,#123b5b 100%);color:#fff;border-bottom:1px solid #e9ae454d;box-shadow:0 5px 18px #061a2d12}
-.authorisation-inner{min-height:58px;display:flex;align-items:center;justify-content:center;gap:13px;text-align:left}
-.authorisation-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f7d28f,#e7a744);color:#09243e;font-size:17px;font-weight:900;box-shadow:0 0 0 4px #f1b85a1c}
-.authorisation-inner strong,.authorisation-inner small{display:block}
-.authorisation-inner strong{font:800 11px/1.35 var(--display);letter-spacing:.12em;color:#fff}
-.authorisation-inner small{margin-top:3px;font-size:9px;letter-spacing:.045em;color:#c7d8e3}
-.authorisation-proof{display:flex;align-items:center;gap:8px;margin-left:18px;padding-left:18px;border-left:1px solid #ffffff35}
-.authorisation-proof b{font:800 25px/.9 var(--display);letter-spacing:-.06em;color:#f6c878}
-.authorisation-proof small{max-width:82px;font-size:7px;line-height:1.35;font-weight:800;letter-spacing:.1em;color:#dce8ef}
-.authorisation-seal{margin-left:10px;padding:7px 11px;border:1px solid #f2c47775;border-radius:4px;color:#f4c779;font-size:8px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
-.authorisation-seal span{margin-right:5px;color:#f8d89f}
-@media(max-width:600px){.authorisation-inner{min-height:64px;gap:7px;justify-content:flex-start}.authorisation-mark{width:26px;height:26px}.authorisation-inner strong{font-size:8px;letter-spacing:.055em}.authorisation-inner small{font-size:7px}.authorisation-proof{gap:5px;margin-left:5px;padding-left:8px}.authorisation-proof b{font-size:21px}.authorisation-proof small{max-width:60px;font-size:6px;letter-spacing:.06em}.authorisation-seal{margin-left:auto;padding:6px 7px;font-size:6px;letter-spacing:.04em}.authorisation-seal span{margin-right:2px}}
+/* Premium authorisation banner — high contrast, readable on desktop and mobile */
+.authorisation-strip{position:relative;z-index:49;overflow:hidden;color:#fff;background:linear-gradient(110deg,#06182d 0%,#0b3857 52%,#09243e 100%);border-bottom:1px solid #efbd68;box-shadow:0 8px 24px #061a2d20}
+.authorisation-strip:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 50%,#eab65b24,transparent 34%),linear-gradient(115deg,transparent 35%,#ffffff0b 50%,transparent 65%);pointer-events:none}
+.authorisation-inner{position:relative;z-index:1;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding-top:12px;padding-bottom:12px}
+.authorisation-brand,.authorisation-stats{display:flex;align-items:center;gap:15px}
+.authorisation-mark{width:42px;height:42px;flex:none;display:grid;place-items:center;border:2px solid #ffe0a4;border-radius:50%;background:linear-gradient(145deg,#ffdfa0,#e4a23e);color:#09243e;font-size:23px;font-weight:900;box-shadow:0 0 0 5px #f1b85a20}
+.authorisation-copy{display:flex;flex-direction:column;gap:4px}
+.authorisation-kicker{font-size:9px;line-height:1.2;font-weight:800;letter-spacing:.2em;color:#f4c879}
+.authorisation-copy strong{display:block;font:800 15px/1.25 var(--display);letter-spacing:.045em;color:#fff}
+.authorisation-copy strong b{color:#ffd17d}
+.authorisation-copy strong i{padding:0 4px;color:#b9d2df;font-style:normal}
+.authorisation-copy small{font-size:11px;line-height:1.35;font-weight:500;color:#e1edf4}
+.authorisation-stats{gap:18px}
+.authorisation-proof{display:flex;align-items:center;gap:10px;padding-left:20px;border-left:1px solid #ffffff45}
+.authorisation-proof b{font:800 34px/.95 var(--display);letter-spacing:-.06em;color:#ffd17d}
+.authorisation-proof span{font-size:9px;line-height:1.45;font-weight:800;letter-spacing:.09em;color:#f1f6fa}
+.authorisation-seal{display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #f4c879;border-radius:7px;background:#ffffff0a;color:#ffe0a4}
+.authorisation-seal span{font-size:17px;color:#ffd17d}
+.authorisation-seal b{font-size:10px;letter-spacing:.11em;white-space:nowrap}
+@media(max-width:760px){.authorisation-inner{min-height:0;align-items:stretch;flex-direction:column;gap:12px;padding-top:13px;padding-bottom:13px}.authorisation-brand{gap:11px}.authorisation-mark{width:36px;height:36px;font-size:20px}.authorisation-kicker{font-size:8px}.authorisation-copy strong{font-size:13px}.authorisation-copy small{font-size:10px}.authorisation-stats{justify-content:space-between;padding-left:47px;gap:10px}.authorisation-proof{margin:0;padding-left:12px;gap:8px}.authorisation-proof b{font-size:29px}.authorisation-proof span{font-size:8px}.authorisation-seal{padding:8px 10px}.authorisation-seal b{font-size:9px}}
+@media(max-width:380px){.authorisation-copy strong{font-size:11px}.authorisation-copy small{font-size:9px}.authorisation-stats{padding-left:0}.authorisation-proof b{font-size:26px}.authorisation-seal{gap:5px;padding:7px 8px}.authorisation-seal b{font-size:8px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.authorisation-strip:before{background:radial-gradient(ellipse at 18% 50%,#eab65b24,transparent 34%)}}
